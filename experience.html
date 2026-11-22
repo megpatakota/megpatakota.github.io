@@ -1112,10 +1112,35 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        .role-erm .impact-line span,
+        .erm-evidence-note {
+            font-size: 0.875rem;
+        }
+
+        .erm-evidence-note {
+            margin: 0.75rem 0 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 680px) {
+            .role-erm .impact-line {
+                grid-template-columns: 1fr;
+            }
+
+            .role-erm .impact-line div {
+                padding: 0.75rem 0;
+                border-top: 1px solid var(--soft-line);
+                border-left: 0;
+            }
+
+            .role-erm .impact-line div:first-child {
+                border-top: 0;
+            }
+        }
     </style>
     <link rel="stylesheet" href="./assets/css/profile-portrait.css">
-    <link rel="stylesheet" href="./assets/css/experience-ucl.css">
-    <script src="./assets/js/ucl-role.js" defer></script>
     <script src="./assets/js/site-polish.js" defer></script>
     <link rel="stylesheet" href="./assets/css/portfolio.css">
 </head>
@@ -1167,7 +1192,7 @@
                 <dl class="arc" aria-label="Professional arc">
                     <div>
                         <dt>Now</dt>
-                        <dd>End-to-end AI and automation delivery at ERM, alongside data and AI consultancy for Oxford.</dd>
+                        <dd>AI solutions delivery, team leadership, and platform engineering at ERM, alongside data and AI consultancy for Oxford.</dd>
                     </div>
                     <div>
                         <dt>Before</dt>
@@ -1184,12 +1209,12 @@
         <aside class="evidence-band" aria-label="Selected evidence">
             <div class="evidence-inner">
                 <div class="evidence-heading">
-                    <strong>A few outcomes</strong>
+                    <strong>Scope and outcomes</strong>
                     <span>From the work below.</span>
                 </div>
                 <div class="evidence-item">
-                    <strong>6</strong>
-                    <span>AI and automation tools shipped in-house at ERM</span>
+                    <strong>4</strong>
+                    <span>direct reports in AI solutions delivery at ERM</span>
                 </div>
                 <div class="evidence-item">
                     <strong>1.2m+</strong>
@@ -1214,14 +1239,14 @@
                         <h2 class="section-title" id="timeline-title">Roles and impact</h2>
                     </div>
                     <p>
-                        Current and overlapping roles appear first. Open any role for the fuller technical and
-                        operational breakdown.
+                        Current and overlapping roles appear first, followed by earlier roles and education advisory
+                        work. Open a role for the fuller technical and operational breakdown.
                     </p>
                 </header>
 
-                <article class="role" aria-labelledby="erm-role">
+                <article class="role role-erm" aria-labelledby="erm-role">
                     <div class="role-meta">
-                        <time class="role-dates" datetime="2026-01">Jan 2026 &ndash; Present</time>
+                        <time class="role-dates" datetime="2026-01-05">5 Jan 2026 &ndash; Present</time>
                         <span class="role-location">London, UK</span>
                         <span class="role-context">Current</span>
                     </div>
@@ -1235,43 +1260,76 @@
                                 <img src="./assets/images/logos/erm.png" alt="ERM logo" width="1200" height="630">
                             </div>
                         </header>
+                        <div class="impact-line" aria-label="Leadership scope and dated usage evidence">
+                            <div>
+                                <strong>4 direct reports</strong>
+                                <span>confirmed management scope in November 2026</span>
+                            </div>
+                            <div>
+                                <strong>51 unique users</strong>
+                                <span>109 sessions across three measured Marketplace apps<br>8 July&ndash;6 August 2026</span>
+                            </div>
+                            <div>
+                                <strong>712 successful requests</strong>
+                                <span>recorded OCR activity<br>21 April&ndash;20 August 2026</span>
+                            </div>
+                        </div>
                         <p class="role-lead">
-                            Sole end-to-end owner of ERM's AI &amp; Automation applications: product design, full-stack
-                            development, cloud infrastructure, CI/CD, and adoption. Translate frontline workflows into
-                            production AI, choosing build, buy, or configure across custom Streamlit, Claude, Copilot,
-                            and n8n so colleagues can use the right tool for the job.
+                            Lead four direct reports and deliver AI products across ERM, combining hands-on engineering
+                            with product and programme leadership. Built the AI Marketplace and oversee supplier
+                            delivery and architecture reviews.
                         </p>
                         <details class="role-details">
-                            <summary>Delivery, platform, and governance details</summary>
+                            <summary>Projects, impact and technical details</summary>
+                            <p class="erm-evidence-note">
+                                Usage figures are historical snapshots with administrator activity excluded. Marketplace
+                                coverage is limited to the three measured apps; the OCR requests are a separate measure.
+                            </p>
                             <div class="details-grid">
                                 <section class="detail-group" aria-labelledby="erm-shipped">
-                                    <h3 id="erm-shipped">Shipped in-house</h3>
+                                    <h3 id="erm-shipped">Platform and hands-on engineering</h3>
                                     <ul>
-                                        <li>6 AI and automation tools live at ERM URLs.</li>
-                                        <li>Two-agent system for ERM's Impact Assessment AI using Docling, clustering, and approximately 100 per-section skills.</li>
-                                        <li>Few-shot document extraction with source verification.</li>
-                                        <li>Agentic requirements-gathering flow, calculation QA engine, and threaded scraper.</li>
+                                        <li>Built the AI Marketplace with reusable app hosting, Microsoft Entra sign-in, governed model access, and AWS infrastructure and release controls.</li>
+                                        <li>Designed and implemented Requirements Agent for discovery, assessment, PRD generation, specialist assignment, and auditable review decisions.</li>
+                                        <li>Owned and engineered Document Intelligence with saved source files, owner-scoped access, recoverable processing, duplicate controls, and reviewable exports.</li>
                                     </ul>
                                 </section>
                                 <section class="detail-group" aria-labelledby="erm-platform">
-                                    <h3 id="erm-platform">Platform and governance</h3>
+                                    <h3 id="erm-platform">Product and programme delivery</h3>
                                     <ul>
-                                        <li>Provisioned and owned AWS CDK, ECS Fargate, ALB, and CloudFront infrastructure.</li>
-                                        <li>Own ERM's n8n Cloud instance as a governed low-code layer.</li>
-                                        <li>Git-based source control through GitHub, SSO, and audit logging to IT and security standards.</li>
-                                        <li>Led demos, roadshows, and L2 support, collapsing processes from months to minutes.</li>
+                                        <li>Translate consultant methods into workflows, requirements, priorities, and acceptance criteria, evaluating existing tools before custom development.</li>
+                                        <li>Coordinate business owners, specialist reviewers, engineering, and delivery teams around dependencies, handoffs, and operating ownership.</li>
+                                        <li>Shape reporting, document, and environmental workflows through product design, consultant co-builds, and proportionate release gates.</li>
+                                    </ul>
+                                </section>
+                                <section class="detail-group" aria-labelledby="erm-oversight">
+                                    <h3 id="erm-oversight">Supplier and architecture oversight</h3>
+                                    <ul>
+                                        <li>Led ERM product and technical oversight of a supplier-built GHG Inventory Agent, translating methodology into readiness criteria and accountable follow-up.</li>
+                                        <li>Reviewed supplier reporting and knowledge products, delivery dependencies, acceptance requirements, and operational handover.</li>
+                                        <li>Contributed enterprise AI architecture recommendations covering permission-aware knowledge, agent controls, platform boundaries, and delivery ownership.</li>
+                                    </ul>
+                                </section>
+                                <section class="detail-group" aria-labelledby="erm-operations">
+                                    <h3 id="erm-operations">Operations and developer enablement</h3>
+                                    <ul>
+                                        <li>Created reusable Streamlit and React/FastAPI app patterns, developer guidance, and identity and runtime guardrails for consultant teams.</li>
+                                        <li>Developed release validation, source and model version records, and cost controls; investigated processing failures and recovery behaviour.</li>
+                                        <li>Built an authenticated OCR workflow with partial-result handling and Word/Excel export, and implemented aggregate adoption measurement across internal tools.</li>
                                     </ul>
                                 </section>
                             </div>
                         </details>
                         <ul class="skills" aria-label="Technologies and capabilities">
-                            <li>Full-stack AI</li>
-                            <li>AWS CDK / ECS / ALB / CloudFront</li>
-                            <li>Agentic systems</li>
-                            <li>n8n</li>
+                            <li>People leadership</li>
+                            <li>Product and programme delivery</li>
+                            <li>React / TypeScript / FastAPI</li>
+                            <li>AWS CDK / ECS / S3 / SQS</li>
+                            <li>Microsoft Entra</li>
                             <li>Streamlit</li>
-                            <li>Claude / Copilot</li>
+                            <li>n8n</li>
                             <li>CI/CD</li>
+                            <li>Supplier oversight</li>
                         </ul>
                     </div>
                 </article>
@@ -1280,7 +1338,7 @@
                     <div class="role-meta">
                         <time class="role-dates" datetime="2023-09">Sep 2023 &ndash; Present</time>
                         <span class="role-location">Remote, UK</span>
-                        <span class="role-context">2+ years &middot; Current</span>
+                        <span class="role-context">Current &middot; Research consultancy</span>
                     </div>
                     <div class="role-body">
                         <header class="role-header">
@@ -1603,6 +1661,36 @@
                         </ul>
                     </div>
                 </article>
+
+                <article class="role" aria-labelledby="bath-spa-role">
+                    <div class="role-meta">
+                        <span class="role-dates">Education advisory</span>
+                        <span class="role-context">Business Analytics programme review</span>
+                    </div>
+                    <div class="role-body">
+                        <header class="role-header">
+                            <div>
+                                <p class="company">Bath Spa University</p>
+                                <h2 class="role-title" id="bath-spa-role">External Industry Advisor</h2>
+                            </div>
+                            <div class="logo-wrap">
+                                <img src="./assets/images/logos/bsu.jpg" alt="Bath Spa University logo" width="900" height="900">
+                            </div>
+                        </header>
+                        <p class="role-lead">
+                            Reviewed and challenged the proposed curriculum for a new BSc Business Analytics programme,
+                            bringing current employer expectations and applied analytics practice into the design.
+                            Provided industry feedback on curriculum relevance, graduate capabilities, and the balance
+                            between technical depth and business application.
+                        </p>
+                        <ul class="skills" aria-label="Advisory capabilities">
+                            <li>Curriculum review</li>
+                            <li>Business Analytics</li>
+                            <li>Graduate capabilities</li>
+                            <li>Industry advisory</li>
+                        </ul>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1627,21 +1715,7 @@
                 </div>
             </div>
         </section>
-        <article id="ucl-teaching-role" class="ucl-role-card">
-            <div class="ucl-role-logo">
-                <img src="./assets/images/logos/ucl.png" alt="UCL" width="160" height="64">
-            </div>
-            <div>
-                <p class="ucl-role-meta">Higher education &middot; Oct 2021&ndash;Feb 2025</p>
-                <h3>Teaching Assistant</h3>
-                <p class="ucl-role-organisation">UCL School of Management &middot; MSc Business Analytics</p>
-                <p class="ucl-role-description">
-                    Supported workshops, office hours and assessment across Python, data engineering,
-                    predictive analytics and marketing analytics.
-                </p>
-            </div>
-        </article>
-</main>
+    </main>
 
     <footer class="site-footer">
         <span>&copy; <span id="current-year"></span> Meg Patakota</span>
