@@ -1582,6 +1582,8 @@
     <script src="./assets/js/ucl-role.js" defer></script>
     <script src="./assets/js/site-polish.js" defer></script>
     <link rel="stylesheet" href="./assets/css/portfolio.css">
+    <link rel="stylesheet" href="./assets/css/lake.css">
+    <script type="module" src="./assets/js/lake.js"></script>
 </head>
 
 <body class="portfolio-page home-page">
@@ -1619,31 +1621,30 @@
     </header>
 
     <main>
-        <section class="home-hero" aria-labelledby="home-title">
-            <div class="hero-inner">
-                <div class="hero-copy">
-                    <span class="eyebrow">AI systems, automation and enablement</span>
-                    <h1 id="home-title">
-                        <span>Practical AI.</span>
-                        <span>Built for real work.</span>
-                    </h1>
-                    <p class="hero-lead">
-                        I design and build AI and automation systems, then help organisations turn them into work that
-                        people can actually use.
-                    </p>
-                    <p class="hero-detail">
-                        My work spans product design, data, engineering and adoption across sustainability, legal
-                        services, higher education and AI research.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a class="primary-action" href="#work">
-                            <span>See selected work</span>
-                            <span class="action-arrow" aria-hidden="true">&rarr;</span>
-                        </a>
-                        <a class="text-action" href="./experience.html">Full experience <span aria-hidden="true">&rarr;</span></a>
+        <section class="lake-home" aria-labelledby="home-title">
+            <div class="lake-scroll" role="region" aria-label="Alpine lake panorama">
+                <div class="lake-stage">
+                    <img class="lake-plate" src="./assets/images/lake/lake-shore.webp" width="1672" height="941" fetchpriority="high"
+                        alt="Meg, two other walkers and humanoid robots share a wooded lakeside path and timber footbridge. Across the water is a terraced city. A submersible passes researchers working inside a glass-roofed underwater studio.">
+                    <img class="lake-walker" src="./assets/images/lake/meg-floral-still.webp" alt="">
+                    <canvas class="lake-life" aria-hidden="true"></canvas>
+                    <div class="lake-title">
+                        <h1 id="home-title">Meg Patakota</h1>
+                        <p>Practical AI. Built for real work.</p>
                     </div>
-
+                    <div class="lake-objects" role="group" aria-label="Explore the lake"></div>
+                </div>
+            </div>
+            <div class="lake-notes">
+                <div class="lake-work">
+                    <p>I design and build AI and automation systems, then help organisations turn them into work that people can actually use.</p>
+                    <p>My work spans product design, data, engineering and adoption across sustainability, legal services, higher education and AI research.</p>
+                    <div class="hero-actions">
+                        <a class="primary-action" href="#work">See selected work <span aria-hidden="true">→</span></a>
+                        <a class="text-action" href="./experience.html">Full experience <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <div class="lake-roles">
                     <dl class="hero-facts" aria-label="Current work and location">
                         <div>
                             <dt>Current</dt>
@@ -1663,13 +1664,6 @@
                         Latest writing:
                         <a href="./articles/building-apps-organisations-security.html">Building AI Apps Inside Organisations: Security Beyond the Demo</a>
                     </p>
-                </div>
-
-                <div class="portrait-stage" aria-hidden="true">
-                    <span class="portrait-accent"></span>
-                    <span class="portrait-ring"></span>
-                    <span class="portrait-line"></span>
-                    <img src="./assets/images/logos/profile.jpeg" alt="" width="1086" height="724">
                 </div>
             </div>
         </section>

@@ -1,0 +1,43 @@
+.home-page { --lake-ink: #153431; --lake-paper: #f7f7ef; }
+.home-page .site-header {
+    min-height: 62px; padding: 10px clamp(18px, 4vw, 72px);
+    background: var(--lake-paper); color: var(--lake-ink); border-bottom: 1px solid #cfd7ce;
+}
+.home-page .brand-mark { font: italic 2.1rem/1 Georgia, serif; letter-spacing: -.12em; }
+.home-page .brand-divider { height: 25px; margin-inline: 1rem; }
+.home-page .brand-name { font-size: .94rem; }
+.home-page .brand-role { font-size: .68rem; }
+.home-page .main-nav .career-link { border: 0; }
+.home-page .main-nav .contact-link, .lake-notes .primary-action {
+    border-color: var(--lake-ink); background: var(--lake-ink); border-radius: 2px;
+}
+.lake-home { color: var(--lake-ink); background: var(--lake-paper); }
+.lake-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #899e93 #dae8e3; }
+.lake-stage { position: relative; width: 100%; aspect-ratio: 1672 / 941; isolation: isolate; overflow: hidden; background: #b9d6eb; container-type: inline-size; }
+.lake-stage :is(.lake-plate, .lake-life, .lake-objects) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lake-plate, .lake-life, .lake-objects { pointer-events: none; }
+.lake-walker { position: absolute; left: 9.8%; top: 49.35%; width: 3.64%; pointer-events: none; }
+.lake-stage.ready .lake-walker { visibility: hidden; }
+.lake-title { position: absolute; top: 7.2%; left: 23%; color: #102f37; pointer-events: none; }
+.home-page .lake-title h1 { margin: 0; font: 500 5.7cqw/.96 "Cormorant Garamond", Georgia, serif; letter-spacing: -.052em; }
+.lake-title p { margin: .66em 0 0 .18em; font: 500 clamp(13px,1.24cqw,24px)/1.3 "Manrope", Arial, sans-serif; letter-spacing: .01em; }
+.lake-objects button { position: absolute; appearance: none; border: 0; padding: 0; background: transparent; pointer-events: auto; cursor: pointer; border-radius: 35%; }
+.lake-objects .lake-scout { z-index: 1; cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none; }
+.lake-objects .lake-scout.held { cursor: grabbing; }
+.lake-objects button:focus-visible { outline: 2px solid #fff9d6; outline-offset: -2px; box-shadow: inset 0 0 0 4px #23413f; }
+.lake-notes { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(30px,7vw,140px); padding: clamp(30px,4.3vw,76px) clamp(20px,6vw,100px); border-bottom: 1px solid #cfd7ce; }
+.lake-work > p { max-width: 57ch; margin: 0 0 .55rem; line-height: 1.55; }
+.lake-work > p + p { font-size: .9rem; color: #4f635e; }
+.lake-notes .hero-actions { margin-top: 1.1rem; }
+.home-page .lake-roles .hero-facts { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; margin: 0; padding-top: 0; }
+.home-page .lake-roles .hero-facts div { display: block; }
+@media (max-width: 560px) {
+    .lake-stage { min-width: max(710px, 89svh); }
+}
+@media (max-width: 720px) {
+    .lake-notes { grid-template-columns: 1fr; gap: 2rem; }
+    .home-page .site-header { min-height: 52px; padding: 8px 14px; gap: .5rem; }
+    .home-page .brand-divider, .home-page .brand-copy { display: none; }
+    .home-page .main-nav { gap: clamp(9px,3vw,20px); }
+    .home-page .main-nav :is(.nav-link,.nav-menu summary) { font-size: .75rem; }
+}

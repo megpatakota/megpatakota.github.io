@@ -1,0 +1,158 @@
+import {makeVehicles} from './lake-vehicles.js';
+import {makeLakeWater, lakeSurface} from './lake-water.js';
+import {makeTrail} from './lake-trail.js';
+import {makeCity} from './lake-city.js';
+import {makeDiscoveries} from './lake-discoveries.js';
+
+const width=1672, height=941;
+const stage=document.querySelector('.lake-stage'), scroll=stage.parentElement;
+const canvas=stage.querySelector('canvas'), plate=stage.querySelector('img');
+const controls=stage.querySelector('.lake-objects');
+const ctx=canvas.getContext('2d');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+
+function loadSprite(name) {
+    const image=new Image();
+    image.src=new URL('../images/lake/'+name+'.webp',import.meta.url);
+    return image.decode().then(()=>image);
+}
+
+async function start(){
+    const [fish,figures,headViews,train,crew]=await Promise.all([
+        ...['trout','trail-figures','scout-shell','lake-express','studio-crew'].map(loadSprite),plate.decode()
+    ]);
+    const trail=makeTrail(plate,figures,headViews);
+    const water=makeLakeWater(fish,makeVehicles()), city=makeCity(train), surprises=makeDiscoveries(crew,plate);
+    const pointer={x:0,y:0,active:false};
+    let time=0,last=null,frame=0,shown=false,wasWide=null;
+    function local(event){
+        const bounds=stage.getBoundingClientRect();
+        return {x:(event.clientX-bounds.left)/bounds.width*width,y:(event.clientY-bounds.top)/bounds.height*height};
+    }
+    function setButton(name,x,y,w,h,act){
+        const button=document.createElement('button');
+        button.type='button';button.setAttribute('aria-label',name);
+        button.style.left=(x/width*100)+'%';button.style.top=(y/height*100)+'%';
+        button.style.width=(w/width*100)+'%';button.style.height=(h/height*100)+'%';
+        button.addEventListener('click',event=>{
+            const point=event.detail?local(event):{x:x+w/2,y:y+h/2};
+            act?.(point,event);
+            if(motion.matches){if(!button.classList.contains('lake-scout'))time+=.65;draw(0);schedule();}
+        });
+        controls.append(button);
+        return button;
+    }
+    setButton('Lake surface',565,493,382,133,({x,y})=>water.ripple(x,y,time));
+    setButton('Timber footbridge',481,288,458,110,()=>surprises.fish(time));
+    setButton('City sky garden',1160,119,161,113,()=>city.fly(time));
+    setButton('Elevated railway',1323,182,348,88,()=>city.depart());
+    const scoutButtons=trail.positions.map((_,i)=>{
+        const button=setButton('Little trail robot '+(i+1)+'. Drag to throw, or press Enter to toss into the lake.',0,0,1,1,(_,event)=>{
+            if(event.detail===0){trail.toss(i);schedule();}
+        });
+        button.classList.add('lake-scout');
+        let finger=null,press,drag=false,samples=[];
+        function sample(event){
+            const p=local(event),ms=event.timeStamp;
+            samples=samples.filter(q=>ms-q.ms<110);samples.push({...p,ms});
+            return samples.at(-1);
+        }
+        button.addEventListener('pointerdown',event=>{
+            if(finger!==null||event.button!==0)return;
+            finger=event.pointerId;drag=false;samples=[];press=sample(event);
+            button.setPointerCapture(finger);
+        });
+        button.addEventListener('pointermove',event=>{
+            if(event.pointerId!==finger)return;
+            const p=sample(event);
+            if(!drag&&Math.hypot(p.x-press.x,p.y-press.y)>5){
+                drag=true;trail.grab(i,press);button.classList.add('held');
+            }
+            if(drag){trail.carry(i,p);draw(0);schedule();}
+        });
+        function finish(event,cancelled){
+            if(event.pointerId!==finger)return;
+            const id=finger;finger=null;
+            if(drag){
+                const p=cancelled?samples.at(-1):sample(event);
+                if(!cancelled)trail.carry(i,p);
+                const first=samples[0],dt=Math.max(.024,(p.ms-first.ms)/1000);
+                trail.release(i,cancelled?{x:0,y:0}:{x:(p.x-first.x)/dt,y:(p.y-first.y)/dt});
+            }else if(!cancelled)trail.wave(i);
+            drag=false;button.classList.remove('held');
+            if(button.hasPointerCapture(id))button.releasePointerCapture(id);
+            draw(0);schedule();
+        }
+        button.addEventListener('pointerup',e=>finish(e,false));
+        button.addEventListener('pointercancel',e=>finish(e,true));
+        button.addEventListener('lostpointercapture',e=>finish(e,true));
+        return button;
+    });
+    setButton('Underwater studio console',1215,659,338,146,()=>surprises.next(time));
+    setButton('Submersible dock',1120,721,68,97,()=>water.signal(time));
+    const subButton=setButton('Exploring submersible',0,0,145,50,()=>water.signal(time));
+    stage.addEventListener('pointermove',event=>{
+        if(event.pointerType==='touch')return;
+        Object.assign(pointer,local(event),{active:true});
+    });
+    stage.addEventListener('pointerleave',()=>{pointer.active=false;});
+    stage.addEventListener('click',event=>{
+        if(event.target.closest('button'))return;
+        const {x,y}=local(event);
+        if(ctx.isPointInPath(lakeSurface,x*canvas.width/width,y*canvas.height/height)){
+            water.ripple(x,y,time);
+            if(motion.matches){time+=.4;draw(.4);}
+        }
+    });
+    function draw(dt){
+        ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+        ctx.clearRect(0,0,width,height);
+        water.drawReflections(ctx,plate,time);
+        city.draw(ctx,time,motion.matches?0:dt);
+        trail.update(dt,(x,y)=>water.ripple(x,y,time),motion.matches);
+        trail.draw(ctx);
+        surprises.lab(ctx,time);
+        water.drawSub(ctx,time);
+        water.drawFish(ctx,time,motion.matches?0:dt,pointer);
+        surprises.bird(ctx,time,water.ripple);
+        water.drawRipples(ctx,time);
+        scoutButtons.forEach((button,i)=>{
+            const {x,y,h,visible}=trail.positions[i];
+            button.style.left=((x-h*.29)/width*100)+'%';
+            button.style.top=((y-h)/height*100)+'%';
+            button.style.width=(h*.58/width*100)+'%';
+            button.style.height=(h*(visible??1)/height*100)+'%';
+        });
+        const {x,y}=water.position;
+        subButton.style.left=((x-72)/width*100)+'%';
+        subButton.style.top=((y-25)/height*100)+'%';
+    }
+    function tick(now){
+        frame=0;
+        const dt=last===null?0:Math.min(.12,(now-last)/1000);
+        last=now;if(!motion.matches)time+=dt;draw(dt);
+        schedule();
+    }
+    function schedule(){
+        if(shown&&!document.hidden&&(!motion.matches||trail.busy)){
+            if(!frame)frame=requestAnimationFrame(tick);
+        }else{
+            cancelAnimationFrame(frame);frame=0;last=null;
+        }
+    }
+    function resize(){
+        const rect=stage.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
+        canvas.width=Math.max(1,Math.round(rect.width*dpr));
+        canvas.height=Math.max(1,Math.round(rect.height*dpr));
+        const wide=stage.clientWidth<=scroll.clientWidth+1;
+        if(!wide&&wasWide!==false)scroll.scrollLeft=Math.max(0,rect.width*.045);
+        wasWide=wide;draw(0);
+    }
+    resize();
+    stage.classList.add('ready');
+    new ResizeObserver(resize).observe(stage);
+    new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;schedule();}).observe(stage);
+    document.addEventListener('visibilitychange',schedule);
+    motion.addEventListener('change',schedule);
+}
+if(ctx)start().catch(error=>console.warn('Lake animation could not start.',error));
