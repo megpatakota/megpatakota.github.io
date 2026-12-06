@@ -2,8 +2,8 @@
 // Separate walkable and swimmable regions share only the two rocky shore exits.
 const point=([x,y])=>({x,y});
 const polygon=vertices=>vertices.map(point);
-const path=polygon([[351,473],[405,465],[438,458],[414,487],[383,509],[338,552],
-    [307,592],[290,632],[282,676],[302,719],[339,760],[397,808],[421,858],
+const path=polygon([[373,474],[414,460],[468,459],[454,486],[434,508],[385,550],[369,578],[356,588],
+    [327,601],[308,632],[282,676],[302,719],[339,760],[424,808],[460,858],
     [445,911],[314,916],[270,874],[184,832],[116,801],[67,756],[63,714],
     [87,666],[126,622],[174,587],[212,549],[248,524],[299,498]]);
 const water=polygon([[509,525],[551,504],[632,487],[703,478],[722,453],[855,451],
@@ -203,7 +203,11 @@ export function makeScout(home,index){
             return;
         }
         if(mode==='swim')immersion=1-Math.exp(-age*7);
-        if(mode==='climb')immersion=Math.max(0,1-age/1.35);
+        if(mode==='climb'){
+            immersion=Math.max(0,1-age/1.35);
+            // Once the scout reaches the paving it can steer around walkers.
+            if(!immersion&&inside(pos,path))startReturn();
+        }
         replan=Math.max(0,replan-dt);
         const goal=detour[0]??queue[0],gap=dist(pos,goal),speed=mode==='swim'?46:mode==='climb'?31:height*.36;
         const advance=Math.min(gap,speed*dt);

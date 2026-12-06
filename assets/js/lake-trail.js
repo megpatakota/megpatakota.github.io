@@ -2,17 +2,42 @@ import {route, gait, drawWalker} from './lake-walk.js';
 import {makeScout} from './lake-scouts.js';
 import {rigs} from './lake-rigs.js';
 
-// Ground points follow the centre of the planks, then the flagstones. The
-// bridge posts provide a height reference even where the deck rises in the image.
-const trail=route([
-    [1148,363,61],[1060,366,64],[988,365,67],[955,359,70],
-    [906,346,73],[841,341,79],[778,341,84],[714,347,89],
-    [649,360,96],[593,373,101],[540,387,107],[491,407,112],
-    [445,431,119],[393,457,129],[335,497,141],[280,552,155],
-    [232,611,177],[200,657,195],[180,696,208],[191,742,227],
-    [228,790,246],[278,836,264],[326,882,283],[378,937,301],
-    [425,1020,320],[469,1180,337],[529,1400,346]
-]);
+// Cross-sections measured on the photograph, inset for the width of a shoe.
+// On the far approach and the bridge the visible edges run across the frame.
+const deck=[
+    // x, far edge y, near edge y, figure height
+    [1158,343,351,61],[1124,349,358,62],[1080,357,367,64],
+    [1032,363,372,65],[988,364,372,67],[955,357,364,70],
+    [906,344,352,73],[841,336,343,79],[778,335,344,84],
+    [714,341,350,89],[649,353,365,96],[593,366,379,101],
+    [569,374,387,104]
+].map(([x,back,front,h])=>[x,(back+front)/2,h,0,(front-back)/2]);
+
+// On the near bank the sections run left to right. The right-hand margin
+// at the two bends gives the patrolling scouts room to pass on the paving.
+const flagstones=[
+    // y, left and right shoe-centre limits, figure height
+    [425,472,519,118],[436,452,493,122],[445,435,478,125],[455,410,467,129],
+    [475,376,446,135],[495,350,427,141],[515,321,408,147],
+    [535,297,395,152],[555,275,380,157],[575,248,347,165],
+    [595,222,299,172],[605,214,281,175],[615,197,269,178],[635,178,259,187],
+    [655,154,267,194],[675,134,272,202],[695,122,273,210],
+    [715,110,285,217],[735,113,314,223],[755,114,343,233],
+    [775,126,367,240],[795,146,357,248],[815,179,331,256],
+    [835,210,338,265],[855,235,379,273],[875,260,454,280],
+    [895,281,518,288],[915,298,553,294],[941,312,565,302],
+    [1020,330,631,320],[1180,365,682,337],[1400,420,735,346],[1800,490,798,346]
+].map(([y,left,right,h])=>[(left+right)/2,y,h,(right-left)/2,0]);
+
+const landingSections=[
+    // Rotate the cross-sections through the diagonal bridge landing.
+    [552,391,108,8,7],[538,401,111,15,5],[521,413,115,22,3]
+];
+const firstStone=deck.length+landingSections.length;
+const trail=route([...deck,...landingSections,...flagstones]);
+const stoneAt=y=>trail.mark(firstStone+flagstones.findIndex(section=>section[1]===y));
+// The bridge opens onto a two-way stretch at its near landing.
+const bridgeEntrance=stoneAt(425);
 
 // These outlines are traced on a 2x view of the near parapet, with its origin
 // at (410,270) on the photograph. Gaps expose the walker and the far railing.
@@ -33,22 +58,20 @@ const timber=new Path2D();
 timber.addPath(nearTimber,new DOMMatrix([.5,0,0,.5,410,270]));
 const boulder=new Path2D('M0 783 Q61 782 107 809 Q209 837 243 870 Q264 900 277 941 H0Z');
 
-const pedestrian={path:trail,stride:.48,cadence:.82,stance:.051,clearance:.031,sway:1.05};
+const pedestrian={path:trail,stride:.48,stance:.051,clearance:.031,sway:1.05};
 const walkers=[
-    {...pedestrian,rig:rigs.meg,offset:trail.mark(17)+.14,direction:1,lane:-.185,neck:63},
-    {...pedestrian,rig:rigs.robot,offset:trail.mark(12),direction:-1,lane:.185,neck:56,back:true,cadence:.85},
-    {...pedestrian,rig:rigs.visitorMan,offset:trail.mark(15),direction:-1,lane:.185,neck:56,back:true,soles:[396,393]},
-    {...pedestrian,rig:rigs.visitorWoman,offset:trail.mark(5),direction:1,lane:-.185,neck:54,soles:[398,384]}
+    {...pedestrian,rig:rigs.meg,offset:stoneAt(655),direction:1,lane:-.15,neck:63,cadence:.82},
+    {...pedestrian,rig:rigs.robot,offset:stoneAt(495),direction:-1,lane:.15,neck:56,back:true,cadence:.85}
 ];
 function scout(points,offset,cadence) {
     return {path:route(points,true),rig:rigs.scout,offset,stride:.36,cadence,
         direction:1,lane:0,stance:.052,clearance:.035,sway:1.1,scout:true,neck:125};
 }
 const scouts=[
-    scout([[352,811,119],[364,813,120],[378,824,123],[389,836,126],[391,842,127],
-        [382,841,126],[366,830,123],[352,816,120]],.26,.72),
-    scout([[286,622,81],[300,607,78],[309,599,77],[312,602,77],[303,615,79],
-        [292,632,82],[283,641,83],[280,637,83]],.15,.76)
+    scout([[397,811,119],[409,813,120],[423,824,123],[434,836,126],[436,842,127],
+        [427,841,126],[411,830,123],[397,816,120]],.26,.72),
+    scout([[300,622,81],[318,608,78],[328,601,77],[330,604,77],[319,615,79],
+        [304,632,82],[295,641,83],[292,637,83]],.15,.76)
 ];
 const bankRope=new Path2D('M453 440 Q431 475 393 509 L391 515 Q429 486 456 444Z M389 513 Q377 537 349 560 L351 565 Q380 544 393 518Z M363 572 Q376 610 403 630 L405 637 Q375 616 359 577Z M415 645 Q458 682 503 686 L506 680 Q465 677 419 639Z M518 691 Q563 735 607 760 L615 760 Q558 721 525 684Z M353 564 Q362 558 373 564 L370 669 L353 670Z M399 615 Q414 607 424 616 L423 704 L405 700Z M493 657 Q513 649 525 657 L531 752 L502 745Z');
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -60,7 +83,7 @@ function actorPosition(a){
         if(a.scout.mode==='held'||a.scout.mode==='air')return a.scout.reservation;
         return {...a.scout.pos,h:a.scout.h};
     }
-    return a.pose.alpha>.08?a.pose:null;
+    return a.pose;
 }
 
 // The same photographed joints support the paddle, airborne tuck and bank climb.
@@ -137,9 +160,8 @@ function drawScout(c,atlas,headViews,config,p){
 
 export function makeTrail(photo,atlas,headViews) {
     const actors=[...walkers,...scouts].map((config,i)=>{
-        const first=gait(config.path,0,config);
-        const lane=config.lane-(config.scout?0:.12*clamp((first.y-455)/120,0,1));
-        const pose=gait(config.path,0,{...config,lane});
+        const lane=config.lane;
+        const pose=gait(config.path,0,config);
         const bot=config.scout?makeScout(pose,i-walkers.length):null;
         bot?.track(pose,0);
         return {config,pose,scout:bot,home:pose,clock:0,speed:1,lane};
@@ -158,10 +180,8 @@ export function makeTrail(photo,atlas,headViews) {
     function advanceWalker(a,dt){
         const cfg=a.config,p=a.pose,v=cfg.stride*cfg.cadence;
         const travel=cfg.offset+a.clock*v*cfg.direction;
-        const centreLane=cfg.scout?0:-.12*clamp((p.y-455)/120,0,1);
-        let lane=centreLane+cfg.lane;
-        // Give a scout a berth on the wide flagstones. On the bridge the two
-        // directions have assigned lanes, both within the parapets.
+        let lane=cfg.lane;
+        // Steer around a returning scout within the available paving.
         if(!cfg.scout&&p.y>480){
             const centre=cfg.path.ground(mod(travel,cfg.path.length));
             for(const b of bots){
@@ -175,8 +195,8 @@ export function makeTrail(photo,atlas,headViews) {
                 const clearance=.19+q.h/p.h*.16;
                 if(Math.abs(across-lane)<clearance)
                     lane=cfg.lane>0
-                        ?clamp(across+(across>lane?-1:1)*clearance,centreLane+.13,centreLane+.38)
-                        :clamp(across+(across>lane?-1:1)*clearance,centreLane-.38,centreLane-.13);
+                        ?clamp(across+(across>lane?-1:1)*clearance,.13,.28)
+                        :clamp(across+(across>lane?-1:1)*clearance,-.28,-.13);
             }
         }
         const newLane=a.lane+(lane-a.lane)*(1-Math.exp(-dt*3.6));
@@ -194,8 +214,17 @@ export function makeTrail(photo,atlas,headViews) {
         }
         a.speed+=(speed-a.speed)*(1-Math.exp(-dt*5));
         const nextClock=a.clock+dt*a.speed;
+        // Meg re-enters from the far shore. Start her next pass while the tall
+        // robot is still offscreen in the foreground, with enough time for
+        // her to clear the crest. Neither walker has to queue on the bridge.
+        if(cfg===walkers[0]&&mod(travel,trail.length)+dt*a.speed*v>=trail.length){
+            const robot=actors[1],r=robot.config,robotPace=r.stride*r.cadence;
+            const robotDistance=mod(r.offset-robot.clock*robotPace,trail.length);
+            const timeToClear=(bridgeEntrance+.65)/v;
+            if((robotDistance-bridgeEntrance)/robotPace<timeToClear)return;
+        }
         const next=gait(cfg.path,nextClock,{...cfg,lane:newLane});
-        if(next.alpha<.08||clear(a,next,next.h,p)){
+        if(clear(a,next,next.h,p)){
             a.clock=nextClock;a.pose=next;a.lane=newLane;
         }else if(Math.abs(newLane-a.lane)>.0001){
             const aside=gait(cfg.path,a.clock,{...cfg,lane:newLane});

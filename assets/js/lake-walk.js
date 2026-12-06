@@ -11,6 +11,7 @@ function spline(a,b,c,d,u) {
 }
 
 export function route(points, closed=false) {
+    const hasCrossSections=points[0].length===5;
     const samples=[{distance:0, p:points[0]}];
     const at=i=>points[closed?mod(i,points.length):clamp(i,0,points.length-1)];
     for(let i=0;i<points.length-(closed?0:1);i++) {
@@ -31,7 +32,18 @@ export function route(points, closed=false) {
         const a=samples[lo],b=samples[hi],u=(d-a.distance)/(b.distance-a.distance);
         const dx=b.p[0]-a.p[0],dz=(b.p[1]-a.p[1])/pitch,span=Math.hypot(dx,dz)||1;
         const fx=dx/span,fz=dz/span,h=a.p[2]+(b.p[2]-a.p[2])*u;
-        return {x:a.p[0]+dx*u+fz*lane*h,y:a.p[1]+dz*pitch*u-fx*lane*h*pitch,h,fx,fz};
+        const x=a.p[0]+dx*u,y=a.p[1]+dz*pitch*u;
+        if(hasCrossSections){
+            // The last two coordinates span the paved surface at this station.
+            // Measure its width perpendicular to travel in ground space, then
+            // constrain every sample, including a planted foot or a sidestep.
+            const acrossX=a.p[3]+(b.p[3]-a.p[3])*u;
+            const acrossY=a.p[4]+(b.p[4]-a.p[4])*u;
+            const halfWidth=Math.abs(fz*acrossX-fx*acrossY/pitch);
+            const fraction=clamp(lane*h/Math.max(halfWidth,1),-1,1);
+            return {x:x+fraction*acrossX,y:y+fraction*acrossY,h,fx,fz};
+        }
+        return {x:x+fz*lane*h,y:y-fx*lane*h*pitch,h,fx,fz};
     }
     return {ground,length,closed,mark:i=>samples[i*24].distance};
 }
