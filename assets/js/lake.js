@@ -11,9 +11,13 @@ const controls=stage.querySelector('.lake-objects');
 const ctx=canvas.getContext('2d');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 
-function loadSprite(name) {
+function sprite(name) {
     const image=new Image();
     image.src=new URL('../images/lake/'+name+'.webp',import.meta.url);
+    return image;
+}
+function loadSprite(name) {
+    const image=sprite(name);
     return image.decode().then(()=>image);
 }
 
@@ -21,7 +25,7 @@ async function start(){
     const [fish,figures,headViews,train,crew]=await Promise.all([
         ...['trout','trail-figures','scout-shell','lake-express','studio-crew'].map(loadSprite),plate.decode()
     ]);
-    const trail=makeTrail(plate,figures,headViews);
+    const trail=makeTrail(plate,figures,headViews,sprite('meg-greeting'));
     const water=makeLakeWater(fish,makeVehicles()), city=makeCity(train), surprises=makeDiscoveries(crew,plate);
     const pointer={x:0,y:0,active:false};
     let time=0,last=null,frame=0,shown=false,wasWide=null;

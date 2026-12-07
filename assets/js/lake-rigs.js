@@ -7,7 +7,10 @@ export const rigs = {
         ankles: [[39, 369], [88, 369]],
         shoulders: [[20, 79], [104, 79]],
         elbows: [[15, 138], [110, 138]],
-        wrists: [[7, 191], [119, 186]],
+        wrists: [[7, 191], [118, 190]],
+        // Anatomical right, then left. The left wrist pivot sits at the bracelet.
+        forearmScale: [.90, .78],
+        handScaleY: [.78, .66],
         pieces: {
             head: [0, 0, 77, 69, 25, 0],
             body: [80, 0, 99, 154, 15, 58],
@@ -18,8 +21,8 @@ export const rigs = {
             shin0: [304, 0, 52, 127, 10, 254],
             shoe0: [359, 0, 35, 42, 18, 358],
             upperArm1: [397, 0, 28, 87, 95, 65],
-            forearm1: [428, 0, 26, 63, 99, 125],
-            hand1: [428, 59, 26, 45, 99, 184],
+            forearm1: [428, 0, 26, 68, 99, 125],
+            hand1: [428, 64, 26, 40, 99, 189],
             thigh1: [457, 0, 52, 122, 62, 171],
             shin1: [512, 0, 53, 127, 64, 254],
             shoe1: [568, 0, 35, 42, 71, 358],

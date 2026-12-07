@@ -114,7 +114,18 @@ function shadow(c,x,y,rx,ry,opacity) {
     c.fillStyle=fade;c.fillRect(-1,-1,2,2);c.restore();
 }
 
-export function drawWalker(c,atlas,headViews,rig,pose,config) {
+// Frames baked from KayKit Character Animations 1.1, Waving, retargeted to the
+// MakeHuman HM08 right arm. Both assets are CC0. Anchor is the shoulder joint.
+// https://kaylousberg.com/game-assets/character-animations
+// https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
+const greetingFrames=76, greetingFps=24;
+function drawGreeting(c,sheet,time) {
+    const frame=clamp(Math.round(time*greetingFps),0,greetingFrames-1);
+    const w=116,h=198;
+    c.drawImage(sheet,frame%10*w,Math.floor(frame/10)*h,w,h,-89,-55,w,h);
+}
+
+export function drawWalker(c,atlas,headViews,rig,pose,config,greeting=null,greetingTime=-1) {
     if(pose.alpha<=0)return;
     const {forward,feet,phase}=pose, h=pose.h/400, wave=phase*TAU;
     // The support hip carries the load. Pelvis height follows the reach of
@@ -173,7 +184,7 @@ export function drawWalker(c,atlas,headViews,rig,pose,config) {
         const shoulder=shoulderPoint(i);
         const hand = part['hand'+i];
         const upper = boneLength(rig.shoulders[i],rig.elbows[i]) * (hand ? .95 : 1);
-        const lower = boneLength(rig.elbows[i],rig.wrists[i]) * (hand ? .90 : 1);
+        const lower = boneLength(rig.elbows[i],rig.wrists[i]) * (rig.forearmScale?.[i] ?? 1);
         const armPhase = TAU * feet[i].phase;
         const swing = -.25 * Math.cos(armPhase);
         // The forearm follows the shoulder and folds slightly on the forward swing.
@@ -205,6 +216,17 @@ export function drawWalker(c,atlas,headViews,rig,pose,config) {
             const inwardArc = 5 * Math.sin(foreSwing) * Math.abs(forward.z);
             wrist[0] += (rig.wrists[i][0] - rig.shoulders[i][0]) * spread - side * (3 + inwardArc);
         }
+        if(i===0 && greetingTime>=0 && greetingTime<=(greetingFrames-1)/greetingFps && greeting?.naturalWidth){
+            // Match the walking wrist as the baked arm takes over and hands it back.
+            const edge=Math.min(greetingTime,(greetingFrames-1)/greetingFps-greetingTime);
+            const align=1-smooth(clamp(edge/.32,0,1));
+            const restX=-12,restY=97;
+            c.save();c.translate(shoulder[0],shoulder[1]);
+            c.transform(1,0,align*(wrist[0]-shoulder[0]-restX)/restY,
+                1+align*(wrist[1]-shoulder[1]-restY)/restY,0,0);
+            drawGreeting(c,greeting,greetingTime);
+            c.restore();return;
+        }
         bone(c,atlas,part['upperArm'+i],rig.shoulders[i],rig.elbows[i],shoulder,elbow);
         bone(c,atlas,part['forearm'+i],rig.elbows[i],rig.wrists[i],elbow,wrist);
         if (hand) {
@@ -215,7 +237,7 @@ export function drawWalker(c,atlas,headViews,rig,pose,config) {
             c.save();
             c.translate(wrist[0], wrist[1]);
             c.rotate(restAngle - armAngle + followThrough);
-            c.scale(.92, .78);
+            c.scale(.92, rig.handScaleY[i]);
             c.translate(-wx, -wy);
             piece(c, atlas, hand);
             c.restore();

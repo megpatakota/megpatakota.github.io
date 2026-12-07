@@ -158,7 +158,9 @@ function drawScout(c,atlas,headViews,config,p){
     c.restore();
 }
 
-export function makeTrail(photo,atlas,headViews) {
+const greetingStart=stoneAt(715);
+
+export function makeTrail(photo,atlas,headViews,greeting=null) {
     const actors=[...walkers,...scouts].map((config,i)=>{
         const lane=config.lane;
         const pose=gait(config.path,0,config);
@@ -266,7 +268,12 @@ export function makeTrail(photo,atlas,headViews) {
         }).sort((a,b)=>a.depth-b.depth);
         for(const {a,pose} of ordered){
             if(a.scout)drawScout(c,atlas,headViews,a.config,pose);
-            else drawWalker(c,atlas,headViews,a.config.rig,pose,a.config);
+            else {
+                const cfg=a.config;
+                // Derive time from the distance walked so the greeting repeats on each pass.
+                const seconds=cfg===walkers[0] ? (pose.phase-greetingStart/cfg.stride)/cfg.cadence : -1;
+                drawWalker(c,atlas,headViews,cfg.rig,pose,cfg,greeting,seconds);
+            }
             if(pose.mode==='climb'){
                 c.save();c.clip(bankRope);
                 c.drawImage(photo,342,435,279,327,342,435,279,327);c.restore();
