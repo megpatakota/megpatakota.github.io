@@ -16,7 +16,7 @@
 .lake-stage { position: relative; width: 100%; aspect-ratio: 1672 / 941; isolation: isolate; overflow: hidden; background: #b9d6eb; container-type: inline-size; }
 .lake-stage :is(.lake-plate, .lake-life, .lake-objects) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .lake-plate, .lake-life, .lake-objects { pointer-events: none; }
-.lake-walker { position: absolute; left: 9.8%; top: 49.35%; width: 3.64%; pointer-events: none; }
+.lake-walker { position: absolute; left: 46.5%; top: 35.9%; width: 1.57%; transform: translate(-50%, -100%); pointer-events: none; }
 .lake-stage.ready .lake-walker { visibility: hidden; }
 .lake-title { position: absolute; top: 7.2%; left: 23%; color: #102f37; pointer-events: none; }
 .home-page .lake-title h1 { margin: 0; font: 500 5.7cqw/.96 "Cormorant Garamond", Georgia, serif; letter-spacing: -.052em; }

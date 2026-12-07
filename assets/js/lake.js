@@ -145,7 +145,10 @@ async function start(){
         canvas.width=Math.max(1,Math.round(rect.width*dpr));
         canvas.height=Math.max(1,Math.round(rect.height*dpr));
         const wide=stage.clientWidth<=scroll.clientWidth+1;
-        if(!wide&&wasWide!==false)scroll.scrollLeft=Math.max(0,rect.width*.045);
+        if(!wide&&wasWide!==false){
+            // Keep the bridge start in view on narrow screens.
+            scroll.scrollLeft=Math.max(rect.width*.045,rect.width*(778/width)-scroll.clientWidth*.8);
+        }
         wasWide=wide;draw(0);
     }
     resize();

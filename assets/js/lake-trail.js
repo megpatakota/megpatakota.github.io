@@ -60,8 +60,8 @@ const boulder=new Path2D('M0 783 Q61 782 107 809 Q209 837 243 870 Q264 900 277 9
 
 const pedestrian={path:trail,stride:.48,stance:.051,clearance:.031,sway:1.05};
 const walkers=[
-    {...pedestrian,rig:rigs.meg,offset:stoneAt(655),direction:1,lane:-.15,neck:63,cadence:.82},
-    {...pedestrian,rig:rigs.robot,offset:stoneAt(495),direction:-1,lane:.15,neck:56,back:true,cadence:.85}
+    {...pedestrian,rig:rigs.meg,offset:trail.mark(8),direction:1,lane:-.15,neck:63,cadence:.82},
+    {...pedestrian,rig:rigs.robot,offset:stoneAt(815),direction:-1,lane:.15,neck:56,back:true,cadence:.85}
 ];
 function scout(points,offset,cadence) {
     return {path:route(points,true),rig:rigs.scout,offset,stride:.36,cadence,

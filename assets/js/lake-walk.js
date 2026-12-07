@@ -171,11 +171,18 @@ export function drawWalker(c,atlas,headViews,rig,pose,config) {
     };
     function arm(i) {
         const shoulder=shoulderPoint(i);
-        const upper=boneLength(rig.shoulders[i],rig.elbows[i]),lower=boneLength(rig.elbows[i],rig.wrists[i]);
-        const swing=-Math.cos(TAU*feet[i].phase)*.25;
-        const reach=upper*Math.sin(swing),foreReach=lower*Math.sin(swing+.22);
+        const hand = part['hand'+i];
+        const upper = boneLength(rig.shoulders[i],rig.elbows[i]) * (hand ? .95 : 1);
+        const lower = boneLength(rig.elbows[i],rig.wrists[i]) * (hand ? .90 : 1);
+        const armPhase = TAU * feet[i].phase;
+        const swing = -.25 * Math.cos(armPhase);
+        // The forearm follows the shoulder and folds slightly on the forward swing.
+        const foreSwing = hand
+            ? .28 - .34 * Math.cos(armPhase - .20)
+            : swing + .22;
+        const reach=upper*Math.sin(swing),foreReach=lower*Math.sin(foreSwing);
         const elbow=[shoulder[0]+forward.x*reach+(i?3:-3),shoulder[1]+upper*Math.cos(swing)+pitch*forward.z*reach];
-        const wrist=[elbow[0]+forward.x*foreReach,elbow[1]+lower*Math.cos(swing+.22)+pitch*forward.z*foreReach];
+        const wrist=[elbow[0]+forward.x*foreReach,elbow[1]+lower*Math.cos(foreSwing)+pitch*forward.z*foreReach];
         const reachArm=(pose.salute&&i===1?pose.salute:0)+(pose.air??0)*.40;
         const paddle=pose.paddle??0;
         const side=i?1:-1;
@@ -191,8 +198,28 @@ export function drawWalker(c,atlas,headViews,rig,pose,config) {
             wrist[0]+=forward.x*lower*.80*grip;
             wrist[1]-=(upper+lower)*1.04*grip;
         }
+        if (hand) {
+            // Keep the relaxed outward angle of the photographed arms.
+            const elbowOffset = (rig.elbows[i][0] - rig.shoulders[i][0]) * spread;
+            elbow[0] += elbowOffset - side * 3;
+            const inwardArc = 5 * Math.sin(foreSwing) * Math.abs(forward.z);
+            wrist[0] += (rig.wrists[i][0] - rig.shoulders[i][0]) * spread - side * (3 + inwardArc);
+        }
         bone(c,atlas,part['upperArm'+i],rig.shoulders[i],rig.elbows[i],shoulder,elbow);
         bone(c,atlas,part['forearm'+i],rig.elbows[i],rig.wrists[i],elbow,wrist);
+        if (hand) {
+            const [wx, wy] = rig.wrists[i];
+            const restAngle = Math.atan2(wx - rig.elbows[i][0], wy - rig.elbows[i][1]);
+            const armAngle = Math.atan2(wrist[0] - elbow[0], wrist[1] - elbow[1]);
+            const followThrough = .09 * Math.sin(armPhase - .20) * forward.x;
+            c.save();
+            c.translate(wrist[0], wrist[1]);
+            c.rotate(restAngle - armAngle + followThrough);
+            c.scale(.92, .78);
+            c.translate(-wx, -wy);
+            piece(c, atlas, hand);
+            c.restore();
+        }
     }
     const rearArm=sideZ<0?1:0;
     arm(rearArm);
