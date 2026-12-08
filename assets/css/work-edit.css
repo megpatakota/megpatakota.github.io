@@ -131,3 +131,105 @@
 .career-rails path{stroke-dasharray:none;stroke-width:2;stroke:#c0ad98}.career-rails .rail-sleepers{stroke-width:10;stroke-dasharray:2 10;stroke:#c0ad98}
 
 .career-train{offset-anchor:50% 100%;offset-rotate:0deg;transition:offset-distance 1.5s ease-in-out;transform:none!important}@media(prefers-reduced-motion:reduce){.career-train{transition:none}}
+
+/* Capability index: vertical and compact, distinct from categories. */
+.work-browser{display:grid;grid-template-columns:230px minmax(0,1fr);gap:38px}.work-timeline-nav{display:contents}.work-categories{grid-column:1/-1;margin-bottom:0}
+#work-timeline-list{grid-column:1;align-self:start;overflow:visible;padding:0;position:sticky;top:90px}
+#work-timeline-list .timeline-era{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%;min-width:0;flex:1}
+.work-timeline #work-timeline-list button{white-space:normal;text-align:left;line-height:1.5;padding:10px 12px;font-size:14px;border-radius:12px}
+.work-timeline #work-timeline-list button[aria-selected=true]{background:#ead8c8!important}.work-timeline #work-timeline-list button[aria-selected=true]::before{display:none}
+.work-view{grid-column:2;min-width:0}.work-project{grid-template-columns:1fr;gap:0}.project-introduction,.project-contribution,.portfolio-visual,.work-project>.evidence-system{grid-column:1;grid-row:auto}
+.career-logo-year{position:relative;z-index:2;background:#f4f0e8;padding:2px 9px;border-radius:10px}.career-logo-track button{align-content:start;gap:18px}.career-logo-track img{margin-top:4px}
+@media(max-width:760px){.work-browser{display:block}#work-timeline-list{position:static;margin:16px 0 22px}#work-timeline-list .timeline-era{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}.work-timeline #work-timeline-list button{font-size:13px;padding:9px 10px}.career-logo-track button{gap:16px}}
+
+/* Locomotive faces forward on each leg; loops reset without reversing. */
+.career-train{z-index:4;offset-anchor:50% 85%;transition:offset-distance 2s linear,opacity .2s}
+.career-train svg{transition:transform .2s}.career-train.faces-left svg{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.career-train,.career-train svg{transition:none}}
+
+.curriculum-partner{display:flex;align-items:center;gap:16px;margin:18px 0 22px;font-size:14px;color:var(--muted)}.curriculum-partner img{width:100px;height:48px;object-fit:contain;mix-blend-mode:multiply}
+
+.career-train{width:76px;height:37px;offset-anchor:50% 90%}@media(max-width:760px){.career-train{width:58px;height:28px}}
+
+/* Dates above the railway, logos below: the locomotive has its own lane. */
+.career-logo-track button{min-height:152px;gap:60px}.career-logo-track{row-gap:28px}.career-logo-track img{margin-top:0}.career-logo-year{padding:2px 9px}.career-train{offset-anchor:50% 90%}@media(max-width:760px){.career-logo-track button{min-height:142px;gap:58px}.career-logo-track{row-gap:24px}}
+
+/* Touch layouts keep details below the complete journey. */
+@media(max-width:760px){
+.visual-career.show-career-detail .career-role-stage{position:relative;left:auto;top:auto;width:100%;margin-top:8px;box-shadow:none}
+.visual-career .career-overview-heading{gap:12px}.studio .experience-caption{font-size:12px;letter-spacing:.04em}.visual-career .career-overview-heading .studio-link{white-space:nowrap;font-size:12px;min-height:44px;display:inline-flex;align-items:center}
+.work-timeline #work-timeline-list button{min-height:44px}.work-categories button{min-height:48px}
+.studio #education .education-label{font-size:12px;line-height:1.6;letter-spacing:.04em}
+}
+
+/* One arrival caption, reserved below the route on every screen size. */
+.visual-career .career-role-stage,.visual-career.show-career-detail .career-role-stage{display:block;position:static;min-height:72px;width:100%;padding:16px 0 8px;margin:0;background:none;border-radius:0;box-shadow:none;box-sizing:border-box;visibility:hidden}
+.visual-career.train-arrived .career-role-stage{visibility:visible}
+.visual-career .career-role-stage>[role=tabpanel]{display:block;text-align:center;animation:none}
+.visual-career .career-role-stage>[role=tabpanel][hidden]{display:none}
+.visual-career .career-role-stage p,.visual-career .career-role-stage a{display:none}
+.studio .visual-career .career-role-stage h3{font-size:20px;line-height:1.4;margin:0;max-width:none;color:var(--ink)}
+.visual-career.train-arrived .career-role-stage h3{animation:work-arrive .3s ease-out}
+@media(max-width:760px){.studio .visual-career .career-role-stage h3{font-size:17px}.visual-career .career-role-stage{min-height:72px}}
+@media(prefers-reduced-motion:reduce){.visual-career.train-arrived .career-role-stage h3{animation:none}}
+/* A clear arrival card sits directly beneath the track, with role context. */
+.visual-career .career-logo-window{padding-bottom:4px}
+.visual-career .career-role-stage,.visual-career.show-career-detail .career-role-stage{min-height:112px;padding:15px 20px;margin-top:8px;border-radius:16px;background:#ead8c8}
+.visual-career .career-role-stage .career-description{display:block!important;margin:6px auto 0;max-width:560px;font-size:14px;line-height:1.5;color:#46565b}
+.career-logo-track button[aria-selected=true]{background:#ead8c870!important;border-radius:16px}
+@media(max-width:760px){.visual-career .career-role-stage,.visual-career.show-career-detail .career-role-stage{min-height:126px;padding:14px 16px;margin-top:4px}.visual-career .career-role-stage .career-description{font-size:13px}.career-logo-track{row-gap:16px}}
+
+/* Plain captions sit immediately below the active row of logos. */
+.visual-career{--caption-gap:118px}.career-logo-window{padding-bottom:var(--caption-gap)!important}.career-logo-track{row-gap:var(--caption-gap)}
+.career-logo-track button[aria-selected=true]{background:transparent!important}
+.visual-career .career-role-stage,.visual-career.show-career-detail .career-role-stage{position:absolute;left:var(--caption-left,0);top:var(--caption-top,0);width:var(--caption-width,100%);min-height:0;padding:10px 8px;margin:0;background:transparent;border-radius:0;box-shadow:none;pointer-events:none}
+.studio .visual-career .career-role-stage h3{font-size:17px;line-height:1.35}.visual-career .career-role-stage .career-description{font-size:13px;line-height:1.5;margin:5px auto 0}
+@media(max-width:760px){.visual-career{--caption-gap:116px}.studio .visual-career .career-role-stage h3{font-size:16px}.visual-career .career-role-stage .career-description{font-size:13px}}
+
+/* Job titles remain visible; the train is a companion to the chronology. */
+.career-logo-track button{position:relative;min-height:190px}.career-station-title{display:block;position:absolute;top:145px;left:4px;right:4px;text-align:center;font-size:14px;line-height:1.4;color:var(--ink);font-weight:600}
+.visual-career{--caption-gap:48px}.visual-career .career-role-stage,.visual-career.show-career-detail .career-role-stage{display:none!important}
+@media(max-width:760px){.career-logo-track button{min-height:185px}.career-station-title{top:135px;font-size:12px;line-height:1.4}.visual-career{--caption-gap:30px}}
+/* Keep the short active-role context beneath the journey. */
+.visual-career .career-role-stage,.visual-career.show-career-detail .career-role-stage{display:block!important;position:static;width:100%;min-height:70px;padding:8px 0;margin:0}
+.visual-career .career-role-stage h3{display:none}
+/* Tap the source itself; no extra control bar. */
+.demo-touch{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;text-align:left;border-radius:8px;padding:8px;transition:background .35s,transform .35s,color .35s}.demo-touch:focus-visible{outline:2px solid #af4036;outline-offset:3px}
+.passage-stack .demo-touch{display:grid;gap:8px;background:#fffaf2;box-shadow:0 5px 12px #19364012;font-size:13px}.passage-stack .demo-touch span{font-size:12px}.demo-touch.is-traced,.extraction-result dl>div.is-traced{background:#f1d1be;color:#91382e}.extraction-source .demo-touch{display:block;width:100%;margin:6px 0}.extraction-result dl>div{transition:background .35s}
+.analytics-inputs .demo-touch{background:#fffaf2;box-shadow:0 3px 10px #19364012}.analytics-board.is-combined .analytics-inputs .demo-touch{transform:translateY(14px) scale(.92);background:#ead8c8}.analytics-board .models-stack{transition:transform .6s}.analytics-board.is-combined .models-stack{transform:scale(1.06)}
+.visual-career.train-arrived .career-logo-track button[aria-selected=true] .career-station-title,.visual-career.train-arrived .career-logo-track button[aria-selected=true] .career-logo-year{color:#af4036}
+.career-logo-track img{transition:transform .35s,filter .35s}.visual-career.train-arrived .career-logo-track button[aria-selected=true] img{transform:scale(1.06);filter:drop-shadow(0 2px 3px #af403628)}
+@media(prefers-reduced-motion:reduce){.demo-touch,.analytics-board .models-stack,.career-logo-track img{transition:none}}
+.document-board .extraction-result .is-traced dd{opacity:1!important;transform:none!important;color:#91382e}
+
+.career-train{transition:offset-distance 1.4s linear,opacity .2s}@media(prefers-reduced-motion:reduce){.career-train{transition:none}}
+
+/* Small visual actions bring navigation to life. */
+.idea-track button{display:inline-flex;align-items:center;justify-content:center;gap:10px}.idea-track button svg{width:24px;height:24px;flex:none}
+.idea-track button[aria-pressed=true] svg{animation:idea-spring 1.4s ease-in-out infinite}
+.idea-track button[data-process=ship][aria-pressed=true] svg{animation:idea-flight 1.8s ease-in-out infinite}
+.idea-track button[data-process=learn][aria-pressed=true] svg{animation:idea-turn 3s linear infinite}
+.work-categories button[aria-pressed=true] svg{animation:idea-spring 2s ease-in-out infinite}.work-categories button[data-category="1"][aria-pressed=true] svg rect{animation:tile-build 1.6s ease-in-out infinite}.work-categories button[data-category="2"][aria-pressed=true] svg{transform-origin:bottom;animation:tile-build 1.7s ease-in-out infinite}
+.capability-flow{display:flex;align-items:center;gap:16px}.capability-flow>div{flex:1;text-align:center;padding:20px 8px;transition:transform .6s,color .6s}.capability-flow span{display:block;margin:0 auto 16px;font:32px Georgia,serif;color:#b4493d}.capability-flow strong{font-size:15px;line-height:1.5}.capability-flow[data-flow="0"]>div:nth-child(1),.capability-flow[data-flow="1"]>div:nth-child(2),.capability-flow[data-flow="2"]>div:nth-child(3){transform:translateY(-8px);color:#b4493d}
+.visual-career .career-role-stage .career-description{font-size:17px!important;line-height:1.6;font-weight:500;color:#193640;max-width:620px}.visual-career .career-role-stage{min-height:86px}
+@keyframes idea-spring{50%{transform:translateY(-4px) rotate(-5deg)}}@keyframes idea-flight{50%{transform:translate(4px,-5px)}}@keyframes idea-turn{to{transform:rotate(360deg)}}@keyframes tile-build{50%{transform:scaleY(.75)}}
+@media(max-width:760px){.idea-track button{gap:6px;padding:10px!important;font-size:13px!important}.idea-track button svg{width:19px;height:19px}.visual-career .career-role-stage .career-description{font-size:16px!important}.capability-flow{gap:6px}.capability-flow strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.idea-track button svg,.work-categories button svg,.work-categories button svg rect{animation:none!important}.capability-flow>div{transition:none}}
+/* Phone layout is composed separately, rather than squeezed from desktop. */
+@media(max-width:760px){
+.studio .studio-wrap,.work-shell{padding-left:22px!important;padding-right:22px!important}
+.studio .studio-wrap{padding-top:44px;padding-bottom:44px}
+.studio p{line-height:1.75}.work-opening{margin-bottom:28px!important}.studio h2{line-height:1.2}
+.studio .process-story .idea-track{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin-top:24px;border:0}.studio .idea-track button{min-height:52px;font-size:15px!important;gap:10px}.studio .idea-track i{display:none}#process-note{margin-top:20px;min-height:95px;font-size:16px}
+.work-categories{gap:12px}.work-categories button{padding:16px 12px;min-height:64px;font-size:14px;gap:10px}
+#work-timeline-list .timeline-era{display:flex;flex-direction:column;gap:4px}.work-timeline #work-timeline-list button{font-size:15px;min-height:48px;padding:12px 14px}.work-timeline #work-timeline-list{margin:22px 0 32px}
+.project-introduction{margin-bottom:24px}.project-introduction h3{font-size:29px!important;line-height:1.2}.project-introduction p,.project-contribution>p{font-size:16px!important;line-height:1.75}.project-contribution{margin-top:24px}.integrated-notes{gap:28px;margin-top:30px}.integrated-notes p{font-size:15px;line-height:1.8}
+.work-project>.evidence-system{padding:24px 20px;gap:28px;border-radius:20px}.engine-components{grid-template-columns:1fr!important;gap:30px}.engine-component h4{font-size:18px;min-height:0;margin-bottom:16px}.ingestion-art,.gathering-art{height:auto;min-height:160px}.engine-component>p,.reference-side>p{font-size:14px}.passage-stack b{font-size:14px}.research-query{font-size:13px}.reference-side{padding:20px}.draft-inputs{flex-wrap:wrap}.draft-inputs span{font-size:12px}.draft-page{padding:18px;gap:12px}.draft-page p{font-size:13px}
+.document-board{display:flex!important;flex-direction:column;gap:26px;padding:24px!important}.extraction-source,.extraction-result{width:100%!important;max-width:none;box-sizing:border-box}.extraction-source{transform:rotate(-2deg)}.extraction-result dl>div{padding:12px 8px}.document-board .demo-touch{font-size:15px;min-height:44px}
+.capability-flow{flex-direction:column;align-items:stretch;gap:16px;padding:24px!important}.capability-flow>div{display:flex;align-items:center;gap:20px;text-align:left;padding:12px 4px}.capability-flow span{margin:0;min-width:40px}.capability-flow strong{font-size:16px}
+.analytics-board{display:flex!important;flex-direction:column;gap:30px;padding:26px 20px!important}.analytics-inputs{display:flex;flex-wrap:wrap;gap:12px}.analytics-inputs .demo-touch{min-height:44px}.models-stack{min-height:110px}.analytics-measure{margin-top:14px}
+.curriculum-board{display:flex!important;flex-direction:column;gap:24px;padding:24px!important}.course-lenses{gap:14px}
+.visual-career .career-logo-track{column-gap:8px}.career-station-title{font-size:12px;line-height:1.5}.visual-career .career-role-stage .career-description{line-height:1.7}.visual-career .career-overview-heading{margin-bottom:24px}
+.studio #education .study-path{gap:26px}.studio #education .study-heading strong{font-size:14px}.studio #education{padding-top:32px;padding-bottom:40px}
+.studio .studio-notes{padding-top:44px;padding-bottom:44px}.studio .note-card{min-width:0}.studio .studio-contact{padding:40px 22px}.studio .testimonial{padding:24px!important}
+}

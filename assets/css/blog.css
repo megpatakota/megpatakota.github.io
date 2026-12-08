@@ -114,3 +114,15 @@
 @media (min-width: 768px) {
     .blog-index .featured-cover { width: 28%; margin-bottom: 0; }
 }
+
+/* The same warm editorial palette as the portfolio. */
+.editorial-page{--ink:#193640;--muted:#69645d;--paper:#f4f0e8;--teal:#153f4d;--teal-dark:#af4036;--mint:#ead8c8;--soft-line:#ddd3c5}
+.editorial-page .site-footer{border-top:0;background:#153f4d;color:#f4f0e8}.editorial-page .site-footer a{color:inherit}
+.editorial-page .contact-link{border-radius:24px}.editorial-page .blog-eyebrow{color:#af4036;letter-spacing:.06em}
+.blog-index .featured-post{border:0;background:#ead8c8;border-radius:26px;padding:32px}
+.blog-index .featured-cover{width:44%}.blog-index .featured-cover img{border:0;border-radius:18px}
+.blog-index .post-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.blog-index .post-grid .card-hover{border:0;border-radius:20px;padding:26px;background:#ebe5db}.blog-index .post-grid .card-hover:nth-child(3n+2){background:#eee0d5}.blog-index .post-grid .card-hover:hover{background:#e4d0bf;transform:translateY(-3px)}
+.blog-index .h-px{display:none}.editorial-page .callout{border:0;border-radius:18px;padding:24px}.editorial-page :is(.route-column,.series-card,.signal-panel,.quick-card){border:0;border-radius:18px}
+.editorial-page .article-content{min-width:0}.editorial-page .article-content p{max-width:75ch}
+@media(max-width:680px){.blog-index .post-grid{grid-template-columns:1fr}.blog-index .featured-cover{width:100%}.blog-index .featured-post{padding:22px}.blog-index .post-grid .card-hover{padding:22px}}

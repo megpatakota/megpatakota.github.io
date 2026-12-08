@@ -1,0 +1,6 @@
+/* Career support, aligned with the portfolio palette. */
+:root{--ink:#193640;--muted:#69645d;--paper:#f4f0e8;--teal:#153f4d;--teal-dark:#af4036;--mint:#ead8c8;--mist:#ece4d9;--line:#d7cabc}
+.hero{min-height:0;padding-top:45px}.hero-inner{min-height:0;gap:48px}.hero h1{font-size:clamp(36px,4.5vw,65px);line-height:1.08}.primary-action{border-radius:30px}.portrait-accent{background:#e8c5af}.portrait-line{display:none}
+.diagnostic{padding-top:48px;border-radius:36px 36px 0 0}.section-title{font-size:clamp(28px,3vw,42px)}.diagnostic-layout{border:0;padding-top:0;gap:40px}.diagnostic-response{background:#f9f5ee;padding:28px;border-radius:22px}.stage-button{border:0;border-radius:16px}.stage-button.is-active{background:#153f4d;color:#fff}.signal-option{border-radius:12px}
+.fit-grid{border:0;gap:22px}.fit-column,.fit-column+.fit-column{border:0;background:#ece4d9;padding:26px;border-radius:22px}.context-list li{border:0;border-radius:12px}.record-stats{border:0}.section-heading{gap:32px}
+@media(max-width:760px){.hero{padding-top:25px}.hero-inner,.section-heading,.diagnostic-layout{grid-template-columns:1fr;gap:24px}.hero-copy{padding-bottom:0}.portrait-stage{max-width:300px;margin:auto}.diagnostic{border-radius:24px 24px 0 0;padding-top:32px}.diagnostic-response{padding:22px}.fit-grid{grid-template-columns:1fr}.fit-column,.fit-column+.fit-column{padding:22px}}
