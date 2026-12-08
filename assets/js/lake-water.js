@@ -1,3 +1,5 @@
+import {makeLakeMissions} from './lake-missions.js?v=20261208-play';
+
 // Coordinates follow the background artwork. The bank and the lab roof never refract.
 const reflections = new Path2D('M690 414 Q732 397 770 395 L819 395 L837 423 Q907 435 1008 419 L1083 417 Q1170 421 1283 407 L1402 406 L1536 399 L1672 390 L1672 456 Q1310 473 977 548 Q747 566 572 570 L548 535 L568 501 Q634 498 687 478 Z');
 export const lakeSurface = new Path2D('M686 480 L688 417 Q750 398 809 398 L854 429 Q1010 425 1115 417 L1672 394 L1672 462 Q1230 478 956 561 L769 627 L708 704 L616 680 L547 626 L534 578 Z');
@@ -13,7 +15,7 @@ function sprite(image, shape) {
     return bitmap;
 }
 
-export function makeLakeWater(fishPhoto, vehicles) {
+export function makeLakeWater(fishPhoto, vehicles, announce) {
     const fish = sprite(fishPhoto,'M4 12 Q9 13 14 16 Q20 14 29 12 L33 10 L35 6 L39 6 L42 10 Q58 8 67 13 Q71 15 66 16 Q63 18 53 19 L50 23 L48 23 L48 20 L37 21 L33 25 L32 24 L32 21 L26 21 L22 25 L21 24 L22 20 L14 20 Q10 26 7 27 L9 20 Z');
     const shoal = Array.from({length:20}, (_,i) => ({
         phase:i*2.39996, ox:Math.sin(i*8.19)*66, oy:Math.cos(i*4.71+.3)*22,
@@ -80,8 +82,9 @@ export function makeLakeWater(fishPhoto, vehicles) {
         const yaw=Math.atan2(78*Math.cos(a)+99*Math.sin(a),-132*Math.sin(a));
         return {x,y,yaw,z,immersion};
     }
+    const missions=makeLakeMissions(patrol,announce);
     function drawSub(ctx,t) {
-        const {x,y,yaw,z,immersion}=patrol(t), scan=t-scanTime;
+        const {x,y,yaw,z,immersion}=missions.pose, scan=t-scanTime;
         const scale=.54+z*.0008, water=.82-.00065*z;
         const bearingX=Math.cos(yaw), bearingY=Math.sin(yaw)*.35;
         const headX=x+bearingX*49*scale, headY=y+bearingY*49*scale;
@@ -101,13 +104,22 @@ export function makeLakeWater(fishPhoto, vehicles) {
         ctx.drawImage(art,x-75*scale,y-37.2*scale,150*scale,74.4*scale);
         // Bubbles originate at earlier positions of the moving thruster.
         for(let i=0;i<7;i++){
-            const age=(t+i*.31)%2.16, past=patrol(t-age);
+            const age=(t+i*.31)%2.16, past=missions.busy?{x:x-bearingX*age*18,y:y-bearingY*age*18,yaw}:patrol(t-age);
             const px=past.x-Math.cos(past.yaw)*38*scale+Math.sin(t*2+i)*2;
             const py=past.y-Math.sin(past.yaw)*12*scale-age*(10+i*.55);
             ctx.beginPath();ctx.arc(px,py,(.68+.36*age)*scale,0,TAU);
             ctx.lineWidth=.75;ctx.strokeStyle='rgba(159,230,219,'+(.35*(1-age/2.16))+')';ctx.stroke();
         }
         ctx.restore();
+        const passenger=missions.passenger;
+        if(passenger){
+            const p=passenger.pos;
+            ctx.save();ctx.strokeStyle='#ead4a0';ctx.lineWidth=1.6;
+            ctx.beginPath();ctx.moveTo(p.x+10,p.y+2);ctx.lineTo(x-18*scale,y);ctx.stroke();
+            ctx.strokeStyle='#f7b55c';ctx.lineWidth=3;
+            ctx.beginPath();ctx.ellipse(p.x,p.y+1,passenger.h*.17,passenger.h*.045,0,0,TAU);ctx.stroke();
+            ctx.restore();
+        }
         if(scan<4){
             ctx.save();ctx.clip(lakeSurface);ctx.strokeStyle='#a5f4ed';ctx.lineWidth=1.1;
             for(let i=0;i<3;i++){
@@ -133,5 +145,5 @@ export function makeLakeWater(fishPhoto, vehicles) {
         }
         ctx.restore();
     }
-    return {drawReflections,drawFish,drawSub,drawRipples,ripple,signal,position};
+    return {drawReflections,drawFish,drawSub,drawRipples,ripple,signal,position,missions};
 }

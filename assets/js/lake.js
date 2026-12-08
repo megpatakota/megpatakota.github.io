@@ -1,6 +1,6 @@
 import {makeVehicles} from './lake-vehicles.js';
-import {makeLakeWater, lakeSurface} from './lake-water.js';
-import {makeTrail} from './lake-trail.js';
+import {makeLakeWater, lakeSurface} from './lake-water.js?v=20261208-play';
+import {makeTrail} from './lake-trail.js?v=20261208-bubbles';
 import {makeCity} from './lake-city.js';
 import {makeDiscoveries} from './lake-discoveries.js';
 
@@ -26,7 +26,31 @@ async function start(){
         ...['trout','trail-figures','scout-shell','lake-express','studio-crew'].map(loadSprite),plate.decode()
     ]);
     const trail=makeTrail(plate,figures,headViews,sprite('meg-greeting'));
-    const water=makeLakeWater(fish,makeVehicles()), city=makeCity(train), surprises=makeDiscoveries(crew,plate);
+    const city=makeCity(train), surprises=makeDiscoveries(crew,plate);
+    const captions=document.createElement('div');captions.className='lake-captions';
+    scroll.after(captions);
+    function caption(live=false){
+        const line=document.createElement('p');line.className='lake-caption';
+        if(live)line.setAttribute('role','status');else line.setAttribute('aria-hidden','true');
+        captions.append(line);return line;
+    }
+    const status=caption(true),hello=caption();
+    hello.classList.add('lake-hello');hello.textContent='Oh, hi!';
+    let statusUntil=-1,swimming=null;
+    function say(text){status.textContent=text;statusUntil=time+2.2;}
+    const messages={
+        'rescue-start':'Rescue duty!',
+        'rescue-pickup':'Tiny taxi, at your service.',
+        'rescue-done':'Back on dry land.',
+        'rescue-cancel':'You’ve got this!',
+        'lab-start':'Science delivery.',
+        'lab-arrived':'One bright idea, delivered.',
+        'lab-done':'Back to bobbing.'
+    };
+    const water=makeLakeWater(fish,makeVehicles(),event=>{
+        say(messages[event]);
+        if(event==='lab-arrived'){surprises.next(time);water.signal(time);}
+    });
     const pointer={x:0,y:0,active:false};
     let time=0,last=null,frame=0,shown=false,wasWide=null;
     function local(event){
@@ -92,6 +116,13 @@ async function start(){
         button.addEventListener('lostpointercapture',e=>finish(e,true));
         return button;
     });
+    const robotButton=setButton('Big trail robot. Send the submarine to help the researchers.',0,0,1,1,()=>{
+        if(!water.missions.deliver(time)){
+            say('One adventure at a time!');
+        }
+        schedule();
+    });
+    robotButton.classList.add('lake-big-robot');
     setButton('Underwater studio console',1215,659,338,146,()=>surprises.next(time));
     setButton('Submersible dock',1120,721,68,97,()=>water.signal(time));
     const subButton=setButton('Exploring submersible',0,0,145,50,()=>water.signal(time));
@@ -114,6 +145,15 @@ async function start(){
         water.drawReflections(ctx,plate,time);
         city.draw(ctx,time,motion.matches?0:dt);
         trail.update(dt,(x,y)=>water.ripple(x,y,time),motion.matches);
+        const candidate=trail.rescueCandidate;
+        const rescued=water.missions.rescue(candidate,time);
+        if(candidate&&candidate!==swimming&&!rescued){
+            say('Behold: doggy paddle.');
+        }
+        swimming=candidate;
+        water.missions.update(dt,time);
+        // Update the hit area and wet pose after the submarine moves its passenger.
+        trail.update(0,()=>{},motion.matches);
         trail.draw(ctx);
         surprises.lab(ctx,time);
         water.drawSub(ctx,time);
@@ -127,6 +167,16 @@ async function start(){
             button.style.width=(h*.58/width*100)+'%';
             button.style.height=(h*(visible??1)/height*100)+'%';
         });
+        const robot=trail.robotPosition;
+        robotButton.style.left=((robot.x-robot.h*.23)/width*100)+'%';
+        robotButton.style.top=((robot.y-robot.h)/height*100)+'%';
+        robotButton.style.width=(robot.h*.46/width*100)+'%';
+        robotButton.style.height=(robot.h/height*100)+'%';
+        robotButton.hidden=robot.y-robot.h>height||robot.x<0||robot.x>width;
+        const greeting=trail.greetingPosition;
+        hello.classList.toggle('visible',greeting.active);
+        status.classList.toggle('visible',time<statusUntil&&!greeting.active);
+        stage.dataset.lakeMission=water.missions.state;
         const {x,y}=water.position;
         subButton.style.left=((x-72)/width*100)+'%';
         subButton.style.top=((y-25)/height*100)+'%';
@@ -134,11 +184,11 @@ async function start(){
     function tick(now){
         frame=0;
         const dt=last===null?0:Math.min(.12,(now-last)/1000);
-        last=now;if(!motion.matches)time+=dt;draw(dt);
+        last=now;if(!motion.matches||trail.busy||water.missions.busy)time+=dt;draw(dt);
         schedule();
     }
     function schedule(){
-        if(shown&&!document.hidden&&(!motion.matches||trail.busy)){
+        if(shown&&!document.hidden&&(!motion.matches||trail.busy||water.missions.busy)){
             if(!frame)frame=requestAnimationFrame(tick);
         }else{
             cancelAnimationFrame(frame);frame=0;last=null;

@@ -190,6 +190,7 @@ export function makeScout(home,index){
         if(mode==='walk')return;
         age+=dt;clock+=dt;salute=Math.max(0,salute-dt);
         if(mode==='held'){tilt*=Math.exp(-dt*5);return;}
+        if(mode==='rescue'){immersion=1;return;}
         if(mode==='air'){
             const u=Math.min(1,age/flight.duration);
             pos=between(flight.from,flight.goal,u);height=mix(flight.h,sizeAt(pos.y),u);
@@ -239,6 +240,13 @@ export function makeScout(home,index){
         get reservation(){return airTarget;},get yaw(){return yaw;},
         get raised(){return Math.sin(Math.PI*clamp(salute/1.6,0,1))**.7;},
         wave(){salute=1.6;},grab,carry,release,step,track,
+        beginRescue(){
+            if(mode!=='swim')return false;
+            mode='rescue';age=0;immersion=1;detour=[];return true;
+        },
+        get rescueRoute(){return swimRoute(pos,exit.wet);},
+        towTo(p,dt){normal(pos,p);pos={...p};height=sizeAt(pos.y);turn(dt);},
+        finishRescue(){mode='climb';age=0;queue=exit.ledges.slice();},
         presentation(){
             return {x:pos.x,y:pos.y-elevation+height*.53*immersion,h:height,groundY:pos.y,immersion,
                 tilt,heading,clock,walked,age,mode,elevation};

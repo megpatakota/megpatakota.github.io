@@ -1578,12 +1578,12 @@
         }
     </style>
     <link rel="stylesheet" href="./assets/css/profile-portrait.css">
-    <link rel="stylesheet" href="./assets/css/logo-strip.css">
-    <script src="./assets/js/ucl-role.js" defer></script>
     <script src="./assets/js/site-polish.js" defer></script>
     <link rel="stylesheet" href="./assets/css/portfolio.css">
-    <link rel="stylesheet" href="./assets/css/lake.css">
-    <script type="module" src="./assets/js/lake.js"></script>
+    <link rel="stylesheet" href="./assets/css/lake.css?v=20261208-quiet">
+    <script type="module" src="./assets/js/lake.js?v=20261208-quiet"></script>
+    <link rel="stylesheet" href="./assets/css/studio.css?v=20261208-warm-logos">
+    <script src="./assets/js/studio.js?v=20261208-visible-quotes" defer></script>
 </head>
 
 <body class="portfolio-page home-page">
@@ -1602,7 +1602,7 @@
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
-            <a class="nav-link career-link" href="./career-support.html">Career support</a>
+            <a class="nav-link career-link" href="#work">Work</a>
             <a class="nav-link blog-link" href="./main_articles.html">Blog</a>
             <a class="nav-link contact-link" href="#contact">Contact</a>
             <details class="nav-menu" id="site-menu">
@@ -1635,329 +1635,58 @@
                     <div class="lake-objects" role="group" aria-label="Explore the lake"></div>
                 </div>
             </div>
-            <div class="lake-notes">
-                <div class="lake-work">
-                    <p>I lead and build AI applications for internal teams, from understanding how they work to deploying and improving the tools they use.</p>
-                    <p>At ERM, I built the internal AI Marketplace and lead the team delivering tools for requirements intake, document processing and reporting.</p>
-                    <div class="hero-actions">
-                        <a class="primary-action" href="#work">See selected work <span aria-hidden="true">→</span></a>
-                        <a class="text-action" href="./experience.html">Full experience <span aria-hidden="true">→</span></a>
-                    </div>
-                </div>
-                <div class="lake-roles">
-                    <dl class="hero-facts" aria-label="Selected roles and location">
-                        <div>
-                            <dt>Current</dt>
-                            <dd>AI Solutions Manager, ERM</dd>
-                        </div>
-                        <div>
-                            <dt>Previously</dt>
-                            <dd>Technical Product Manager, University of Oxford</dd>
-                        </div>
-                        <div>
-                            <dt>Based</dt>
-                            <dd>London</dd>
-                        </div>
-                    </dl>
+            </section>
+            <div class="studio">
+                <section class="studio-intro studio-wrap" id="focus">
+                    <div><p class="studio-kicker">From a messy problem to a working product</p><h2>I build AI for<br><em>the way people work.</em></h2></div>
+                    <div class="intro-aside"><p>Research tools. Useful agents. The infrastructure that gets them into people's hands.</p><a class="studio-link" href="#work">Come inside the work</a><button class="motion-switch" type="button" aria-pressed="false">Pause motion</button></div>
+                    <div class="idea-track" aria-label="My work spans discovery, engineering, deployment and improvement"><span>Listen</span><i aria-hidden="true"></i><span>Build</span><i aria-hidden="true"></i><span>Ship</span><i aria-hidden="true"></i><span>Learn</span></div>
+                </section>
 
-                    <p class="latest-writing">
-                        Latest writing:
-                        <a href="./articles/building-apps-organisations-security.html">Building AI Apps Inside Organisations: Security Beyond the Demo</a>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="work" class="work" aria-labelledby="work-title">
-            <div class="section-inner">
-                <div class="work-heading">
-                    <div>
-                        <span class="eyebrow">Selected work</span>
-                        <h2 id="work-title">Selected projects.</h2>
-                    </div>
-                    <p>
-                        A selection of work in internal AI delivery, research software, enterprise analytics and education.
-                    </p>
-                </div>
-
-                <div class="project-list">
-                    <article class="project-row">
-                        <div class="project-meta">ERM<br>Internal AI delivery</div>
-                        <div>
-                            <h3 class="project-title">AI Marketplace and Requirements Agent</h3>
-                            <p class="project-copy">
-                                I built and launched ERM's internal AI Marketplace in two months. I also built
-                                self-service hosting for consultant apps and a Requirements Agent that helps teams
-                                describe an AI need and route it to the right delivery owner.
-                            </p>
-                            <a class="text-action" href="./experience.html#erm-role">See my work at ERM <span aria-hidden="true">&rarr;</span></a>
+                <section class="studio-work studio-wrap" id="work" aria-labelledby="studio-work-title">
+                    <div class="studio-section-heading"><h2 id="studio-work-title">Things I've brought to life.</h2><p>Explore the products. Play with the ideas.</p></div>
+                    <article class="project-feature marketplace">
+                        <div class="project-story"><p class="studio-kicker">AI Marketplace · Platform engineering</p><h3>A home for<br><em>useful AI.</em></h3><p>I built and led a shared platform where teams discover tools and builders take their applications into use.</p><div class="project-tags"><span>Python / AWS CDK</span><span>ECS Fargate</span><span>Microsoft Entra</span></div><details><summary>Inside the engineering</summary><p>A registry defines each application's source, route and availability. Separate app services share infrastructure, with Microsoft sign-in, governed model access and GitHub Actions deployments.</p><p>Candidate-image checks, pinned sources and rollback controls support repeatable releases across independently maintained applications.</p></details><a class="studio-link" href="./experience.html#erm-role">My platform work</a></div>
+                        <div class="market-demo demo-surface">
+                            <div class="demo-heading"><span>AI Marketplace</span><small>Illustrative demo</small></div>
+                            <div class="market-window"><div class="market-welcome"><span class="mini-label">What are you working on?</span><strong>A tool for the task.</strong><span>Choose an application to explore.</span></div>
+                            <div class="app-grid" role="group" aria-label="Explore Marketplace applications">
+                                <button data-app="documents" aria-pressed="true"><span class="app-symbol" aria-hidden="true">▤</span><strong>Documents</strong><small>Extract &amp; review</small></button>
+                                <button data-app="requirements" aria-pressed="false"><span class="app-symbol" aria-hidden="true">↗</span><strong>Requirements</strong><small>Shape an idea</small></button>
+                                <button data-app="contracts" aria-pressed="false"><span class="app-symbol" aria-hidden="true">≋</span><strong>Contracts</strong><small>Review AI use</small></button>
+                                <button data-app="hosting" aria-pressed="false"><span class="app-symbol" aria-hidden="true">⌘</span><strong>App hosting</strong><small>Bring your build</small></button>
+                            </div>
+                            <div class="app-preview" aria-live="polite"><span class="preview-label">Document Intelligence</span><p class="preview-copy">Configure the fields, process documents and export reviewable results.</p><div class="mini-pipeline"><span>Upload</span><b>→</b><span>Extract</span><b>→</b><span>Review</span></div></div>
+                            </div><div class="platform-foundation"><span>Identity</span><span>Model access</span><span>Hosting</span><span>Release controls</span></div>
                         </div>
-                        <p class="project-outcome">
-                            <strong>Impact</strong>
-                            Initial triage went from weeks to minutes. Ambiguous requests go to a person for review.
-                        </p>
                     </article>
-
-                    <article class="project-row">
-                        <div class="project-meta">University of Oxford<br>Applied AI research</div>
-                        <div>
-                            <h3 class="project-title">CLARA: Corporate Litigation Research Assistant</h3>
-                            <p class="project-copy">
-                                Co-created an AI research platform for corporate litigation. I worked with researchers
-                                to define what it needed to do, design its evaluation and support its rollout.
-                            </p>
-                            <a class="text-action" href="https://clara-research.com" target="_blank" rel="noopener noreferrer">Visit CLARA <span aria-hidden="true">&rarr;</span></a>
-                        </div>
-                        <p class="project-outcome">
-                            <strong>Delivery</strong>
-                            CLARA searches more than 1.2 million archival pages. I built a portal to monitor
-                            document processing, usage and conversation costs.
-                        </p>
+                    <article class="project-feature research">
+                        <div class="research-demo demo-surface"><div class="demo-heading"><span>CLARA research desk</span><small>Illustrative demo</small></div><div class="archive-visual" aria-hidden="true"><div class="archive-page page-back">ARCHIVE<br><i></i><i></i><i></i></div><div class="archive-page page-front">EVIDENCE<br><i></i><i></i><i></i><span>Source linked ↗</span></div><div class="search-ring"></div></div><div class="research-controls"><button class="demo-button" id="research-run">Follow the evidence</button><p id="research-status" role="status">A question. A search. A trail of sources.</p></div><div class="research-steps"><span>Search</span><span>Connect</span><span>Trace</span></div></div>
+                        <div class="project-story"><p class="studio-kicker">CLARA · Applied AI research</p><h3>A question.<br><em>A million pages.</em></h3><p>I co-created a research platform and worked alongside researchers to turn complex questions into searches, connected evidence and useful notes.</p><div class="project-tags"><span>FastAPI / Next.js</span><span>Hybrid retrieval</span><span>Agent runtime</span></div><details><summary>Inside the engineering</summary><p>Semantic search, reranking and graph traversal support research across more than 1.2 million archival pages. I built asynchronous tool execution, replayable streaming and per-conversation cost tracking.</p><p>Researcher interviews, analytics and error traces informed a weekly backlog. Domain experts helped shape evaluation cases.</p></details><a class="studio-link" href="https://clara-research.com" target="_blank" rel="noopener noreferrer">Explore CLARA</a></div>
                     </article>
-
-                    <article class="project-row">
-                        <div class="project-meta">Mishcon de Reya<br>Enterprise analytics</div>
-                        <div>
-                            <h3 class="project-title">Microsoft analytics platform migration</h3>
-                            <p class="project-copy">
-                                Led the move from legacy SSRS reporting to Power BI, bringing business data together and
-                                creating a clearer route to self-service analytics across operational teams.
-                            </p>
-                        </div>
-                        <p class="project-outcome">
-                            <strong>Impact</strong>
-                            Reduced report redundancy by about 70 percent and gave teams access to certified Power BI datasets.
-                        </p>
-                    </article>
-
-                    <article class="project-row">
-                        <div class="project-meta">Bath Spa University<br>Education advisory</div>
-                        <div>
-                            <h3 class="project-title">External industry advisor for a new BSc programme</h3>
-                            <p class="project-copy">
-                                Reviewed and challenged the proposed Business Analytics curriculum, bringing current
-                                employer expectations and applied analytics practice into the programme design.
-                            </p>
-                        </div>
-                        <p class="project-outcome">
-                            <strong>Contribution</strong>
-                            Industry feedback on curriculum relevance, graduate capabilities and the balance between
-                            technical depth and business application.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="work-footer">
-                    <p>More technical builds and experiments are available on GitHub.</p>
-                    <a class="text-action" href="https://github.com/megpatakota" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">&rarr;</span></a>
-                </div>
-            </div>
-        </section>
-
-        <section class="experience-strip" aria-labelledby="experience-title">
-            <div class="section-inner">
-                <div class="strip-heading">
-                    <div>
-                        <span class="eyebrow">Experience built across</span>
-                        <h2 id="experience-title">Experience across sectors.</h2>
+                    <div class="project-pair">
+                        <article class="small-project extraction">
+                            <div class="mini-demo"><div class="demo-heading"><span>Document Intelligence</span><small>Illustrative demo</small></div><div class="extract-scene"><div class="sample-paper"><b>Sample report</b><span>Site: North</span><span>Year: 2026</span><span>Review: Required</span></div><div class="extract-arrow" aria-hidden="true">→</div><div class="sample-table"><span>Field</span><span>Value</span><span>Site</span><b data-value="North">—</b><span>Year</span><b data-value="2026">—</b><span>Review</span><b data-value="Required">—</b></div></div><button class="demo-button" id="extract-run">Extract sample fields</button><span class="sr-only" id="extract-status" role="status"></span></div>
+                            <div class="small-copy"><p class="studio-kicker">Document processing</p><h3>From pages to usable data.</h3><p>I engineered reusable extraction with saved originals, configurable fields and reviewable exports.</p><details><summary>What happens when a job fails?</summary><p>S3 and SQS preserve processing state. Duplicate controls account for file content and extraction settings. Deletion markers prevent late work from recreating removed files. The project record documents historical production activity.</p></details></div>
+                        </article>
+                        <article class="small-project intake">
+                            <div class="mini-demo"><div class="demo-heading"><span>Requirements Agent</span><small>Illustrative demo</small></div><div class="intake-scene"><div class="chat-bubble">“We spend hours reviewing documents.”</div><div class="chat-bubble reply">What needs to be extracted, and who reviews it?</div><div class="spec-card"><span>Workflow</span><span>Data</span><span>Constraints</span><span>Review owner</span></div></div><button class="demo-button" id="intake-run" aria-expanded="false">Shape the request</button><p class="intake-result" role="status" hidden>A structured specification, confirmed by the requester before specialist review.</p></div>
+                            <div class="small-copy"><p class="studio-kicker">Discovery &amp; delivery</p><h3>Give an idea a way forward.</h3><p>I built conversational discovery, assessment and specification generation with a shared review workflow.</p><details><summary>Why the handoff matters</summary><p>The assessment checks reuse before custom development. Saving a specification and submitting it are distinct actions. Submitted packages remain immutable while review decisions and assignments evolve.</p></details></div>
+                        </article>
                     </div>
-                    <p>
-                        Turning technical possibility into something useful has taken me through enterprise AI,
-                        research, legal services, consulting and sustainability.
-                    </p>
-                </div>
+                    <a class="studio-link all-work" href="./experience.html">The full story, across my roles</a>
+                </section>
 
-                <div class="logo-grid" aria-label="Organisations">
-                    <div class="logo-item"><img src="./assets/images/logos/erm.png" alt="ERM"></div>
-                    <div class="logo-item"><img src="./assets/images/logos/oxford.png" alt="University of Oxford"></div>
-                    <div class="logo-item"><img src="./assets/images/logos/MDR.png" alt="Mishcon de Reya"></div>
-                    <div class="logo-item"><img src="./assets/images/logos/deepmind.png" alt="Google DeepMind"></div>
-                    <div class="logo-item"><img src="./assets/images/logos/marsh.png" alt="Marsh"></div>
-                </div>
+                <section class="studio-about studio-wrap" id="about"><div><p class="studio-kicker">People are part of the system.</p><h2>At the keyboard.<br><em>In the conversation.</em></h2><p>I work with the people closest to a problem, build the software and stay involved as it gets used. I also lead a team of four, bringing engineering, product and delivery together.</p><a class="studio-link" href="./experience.html">Explore my experience</a></div><div class="organisation-panel"><p class="studio-kicker">Selected experience</p><div class="organisation-grid"><a href="./experience.html#erm-role" class="organisation"><div class="brand-image"><img src="./assets/images/logos/erm.png" alt="ERM" loading="lazy"></div></a><a href="./experience.html#oxford-role" class="organisation"><div class="brand-image"><img src="./assets/images/logos/oxford.png" alt="University of Oxford" loading="lazy"></div></a><a href="./experience.html#mishcon-role" class="organisation"><div class="brand-image"><img src="./assets/images/logos/MDR.png" alt="Mishcon de Reya" loading="lazy"></div></a><a href="./experience.html#deepmind-role" class="organisation"><div class="brand-image"><img src="./assets/images/logos/deepmind.png" alt="Google DeepMind" loading="lazy"></div></a><a href="./experience.html#ucl-role" class="organisation"><div class="brand-image"><img src="./assets/images/logos/ucl.png" alt="UCL" loading="lazy"></div></a><a href="./experience.html#marsh-role" class="organisation"><div class="brand-image"><img src="./assets/images/logos/marsh.png" alt="Marsh" loading="lazy"></div></a></div></div></section>
 
-                <div id="education" class="education-line">
-                    <span class="eyebrow">Academic background</span>
-                    <div class="education-item">
-                        <strong>MSc Business Analytics</strong>
-                        <span>UCL School of Management, 2021</span>
-                    </div>
-                    <div class="education-item">
-                        <strong>MSc Accounting &amp; Finance</strong>
-                        <span>University of Bristol, 2020</span>
-                    </div>
-                    <div class="education-item">
-                        <strong>Business Administration &amp; International Trade</strong>
-                        <span>University at Buffalo, 2019</span>
-                    </div>
-                </div>
+                <section class="studio-education studio-wrap" id="education"><p class="studio-kicker">Academic background</p><div class="education-brands"><div class="education-brand"><div class="brand-image"><img src="./assets/images/logos/ucl.png" alt="UCL School of Management" loading="lazy"></div><div><strong>MSc Business Analytics</strong><span>2021</span></div></div><div class="education-brand"><div class="brand-image"><img src="./assets/images/logos/bristol.png" alt="University of Bristol" loading="lazy"></div><div><strong>MSc Accounting &amp; Finance</strong><span>2020</span></div></div><div class="education-brand"><div class="brand-image"><img src="./assets/images/logos/buffalo.png" alt="University at Buffalo" loading="lazy"></div><div><strong>Business Administration &amp; International Trade</strong><span>2019</span></div></div></div></section>
+<section class="studio-voices studio-wrap" id="testimonials"><p class="studio-kicker">From the people I've worked with</p><div class="testimonial-grid"><figure class="testimonial"><blockquote>She brings impressive technical skills, acquires new skills quickly, and brings strategic leadership and direction to projects.</blockquote><figcaption><img src="./assets/images/logos/oxford.png" alt="University of Oxford" loading="lazy"><div><strong>Associate Professor</strong><span>Climate Litigation Lab, Oxford</span></div></figcaption></figure><figure class="testimonial"><blockquote>She is exceptional at solving problems and turning ideas into clear, measurable outcomes. Exactly what you want in a data team.</blockquote><figcaption><img src="./assets/images/logos/MDR.png" alt="Mishcon de Reya" loading="lazy"><div><strong>Head of Data</strong><span>Mishcon de Reya</span></div></figcaption></figure><figure class="testimonial"><blockquote>Her strength as a highly motivated, people-centred collaborator enables her to bring real value to any organisation, team or individual she works with.</blockquote><figcaption><img src="./assets/images/logos/ucl.png" alt="UCL" loading="lazy"><div><strong>Former Programme Director</strong><span>MSc Business Analytics, UCL</span></div></figcaption></figure></div></section>
+
+                <section class="studio-notes studio-wrap"><div><p class="studio-kicker">Notes from building</p><h2>The thinking<br><em>behind the work.</em></h2></div><a class="note-card" href="./articles/building-apps-organisations-security.html"><span>Engineering &amp; delivery</span><h3>Security beyond the demo.</h3><p>Building AI applications inside organisations.</p></a><a class="note-card support-card" href="./career-support.html"><span>Giving something back</span><h3>Finding your next step.</h3><p>Free 20-minute career conversations for students, graduates and career switchers.</p></a></section>
+
+                <section class="studio-contact" id="contact"><div class="studio-wrap"><p class="studio-kicker">Let's build something useful.</p><h2>What's the problem<br><em>you keep coming back to?</em></h2><div><a class="studio-cta" href="mailto:megpatakota@icloud.com">Tell me about it</a><a class="studio-link" href="https://www.linkedin.com/in/megpatakota/" target="_blank" rel="noopener noreferrer">Find me on LinkedIn</a></div></div></section>
             </div>
-        </section>
 
-        <section id="about" class="about" aria-labelledby="about-title">
-            <div class="section-inner about-grid">
-                <div>
-                    <span class="eyebrow">About</span>
-                    <h2 id="about-title">About me.</h2>
-                </div>
-                <div class="about-copy">
-                    <p>
-                        I manage four direct reports at ERM and stay hands-on with architecture, application engineering
-                        and rollout. I partner with internal business teams to choose which problems to solve and work
-                        with specialists and suppliers to get the tools into use.
-                    </p>
-                    <p>
-                        At Oxford I worked with researchers to build and evaluate CLARA. Earlier, I built Mishcon de
-                        Reya's first internal legal AI chatbot and worked in the Core Analytics Group at Google DeepMind.
-                    </p>
-
-                    <dl class="stat-grid" aria-label="Experience summary">
-                        <div>
-                            <dt>5+</dt>
-                            <dd>years across AI and data</dd>
-                        </div>
-                        <div>
-                            <dt>6</dt>
-                            <dd>organisational environments</dd>
-                        </div>
-                        <div>
-                            <dt>4</dt>
-                            <dd>academic degrees</dd>
-                        </div>
-                    </dl>
-
-                    <div class="about-actions">
-                        <a class="text-action" href="./experience.html">See the full career timeline <span aria-hidden="true">&rarr;</span></a>
-                        <a class="text-action" href="https://www.linkedin.com/in/megpatakota/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&rarr;</span></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="focus" class="focus" aria-labelledby="focus-title">
-            <div class="section-inner">
-                <div class="focus-heading">
-                    <div>
-                        <span class="eyebrow">What I focus on</span>
-                        <h2 id="focus-title">What I do.</h2>
-                    </div>
-                    <p>
-                        I tend to work across boundaries rather than inside one narrow technical lane. The common thread
-                        is making difficult AI and data work clearer, buildable and usable.
-                    </p>
-                </div>
-
-                <div class="focus-list">
-                    <article class="focus-row">
-                        <span class="focus-number">01</span>
-                        <h3>AI product and delivery</h3>
-                        <p>Choosing worthwhile use cases, shaping the product, building the system and getting it safely into production.</p>
-                    </article>
-                    <article class="focus-row">
-                        <span class="focus-number">02</span>
-                        <h3>Process automation</h3>
-                        <p>Understanding the real workflow before deciding where agents, orchestration or conventional automation should help.</p>
-                    </article>
-                    <article class="focus-row">
-                        <span class="focus-number">03</span>
-                        <h3>Data platforms and analytics</h3>
-                        <p>Designing reporting, pipelines and decision tools that make fragmented operational data easier to trust and use.</p>
-                    </article>
-                    <article class="focus-row">
-                        <span class="focus-number">04</span>
-                        <h3>Adoption and enablement</h3>
-                        <p>Helping teams understand the system, change how work happens and build enough confidence to keep using it.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="testimonials" class="testimonials" aria-labelledby="testimonial-title">
-            <div class="section-inner">
-                <div class="testimonial-heading">
-                    <span class="eyebrow">What collaborators notice</span>
-                    <h2 id="testimonial-title">Technical range matters. How you work matters too.</h2>
-                    <p>Feedback from people who have worked with me across education, research and enterprise data.</p>
-                </div>
-
-                <div class="quote-grid">
-                    <blockquote class="quote">
-                        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-                        <p>
-                            Her strength as a highly motivated, people-centred collaborator enables her to bring real
-                            value to any organisation, team or individual she works with.
-                        </p>
-                        <footer>
-                            <img src="./assets/images/logos/ucl.png" alt="UCL">
-                            <span><strong>Former Programme Director</strong>MSc Business Analytics, UCL</span>
-                        </footer>
-                    </blockquote>
-
-                    <blockquote class="quote">
-                        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-                        <p>
-                            She brings impressive technical skills, acquires new skills quickly, and brings strategic
-                            leadership and direction to projects.
-                        </p>
-                        <footer>
-                            <img src="./assets/images/logos/oxford.png" alt="University of Oxford">
-                            <span><strong>Associate Professor</strong>Climate Litigation Lab, Oxford</span>
-                        </footer>
-                    </blockquote>
-
-                    <blockquote class="quote">
-                        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-                        <p>
-                            She is exceptional at solving problems and turning ideas into clear, measurable outcomes.
-                            Exactly what you want in a data team.
-                        </p>
-                        <footer>
-                            <img src="./assets/images/logos/mdr_sq.png" alt="Mishcon de Reya">
-                            <span><strong>Head of Data</strong>Mishcon de Reya</span>
-                        </footer>
-                    </blockquote>
-                </div>
-            </div>
-        </section>
-
-        <section class="career-band" aria-labelledby="career-band-title">
-            <div class="section-inner career-band-inner">
-                <span class="eyebrow">Career support</span>
-                <div>
-                    <h2 id="career-band-title" class="career-band-title">Free 20-minute job-search call.</h2>
-                    <p class="career-band-copy">
-                        A focused video call for students, graduates and career switchers navigating data, analytics,
-                        AI and related roles.
-                    </p>
-                    <p class="career-band-proof">
-                        The advice draws on my record of 102 tracked roles across 90+ companies, including 48
-                        documented interview processes and 4 offers secured in under four weeks.
-                    </p>
-                </div>
-                <a class="career-band-link" href="./career-support.html">
-                    Explore career support <span aria-hidden="true">&rarr;</span>
-                </a>
-            </div>
-        </section>
-
-        <section id="contact" class="contact" aria-labelledby="contact-title">
-            <div class="section-inner contact-inner">
-                <div>
-                    <span class="eyebrow">Contact</span>
-                    <h2 id="contact-title">Have a difficult AI, automation or data problem?</h2>
-                    <p class="contact-copy">
-                        Email is the simplest place to start. A short note about the context and what is currently stuck
-                        is enough.
-                    </p>
-                </div>
-                <div class="contact-actions">
-                    <a class="primary-action" href="mailto:megpatakota@icloud.com">
-                        <span>Email Meghana</span>
-                        <span class="action-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
-                    <a class="text-action" href="https://www.linkedin.com/in/megpatakota/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">&rarr;</span></a>
-                </div>
-            </div>
-        </section>
 </main>
 
     <footer class="site-footer">

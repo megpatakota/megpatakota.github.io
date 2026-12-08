@@ -1,5 +1,5 @@
 import {route, gait, drawWalker} from './lake-walk.js';
-import {makeScout} from './lake-scouts.js';
+import {makeScout} from './lake-scouts.js?v=20261208-play';
 import {rigs} from './lake-rigs.js';
 
 // Cross-sections measured on the photograph, inset for the width of a shoe.
@@ -283,6 +283,13 @@ export function makeTrail(photo,atlas,headViews,greeting=null) {
         c.save();c.clip(boulder);c.drawImage(photo,0,765,287,176,0,765,287,176);c.restore();
     }
     return {positions,draw,update,
+        get rescueCandidate(){return bots.find(a=>a.scout.mode==='swim')?.scout;},
+        get robotPosition(){return actors[1].pose;},
+        get greetingPosition(){
+            const {pose,config}=actors[0];
+            const seconds=(pose.phase-greetingStart/config.stride)/config.cadence;
+            return {x:pose.x,y:pose.y-pose.h-18,active:seconds>.25&&seconds<3.1};
+        },
         get busy(){return bots.some(a=>a.scout.mode!=='walk'||a.scout.raised>0);},
         grab(i,p){bots[i].scout.grab(p);},carry(i,p){bots[i].scout.carry(p);},
         release(i,v,dest){
