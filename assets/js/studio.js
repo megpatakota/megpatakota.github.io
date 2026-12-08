@@ -16,7 +16,7 @@
 
     const delay = ms => new Promise(resolve => setTimeout(resolve, motion.matches || studio.classList.contains('paused') ? 0 : ms));
     const research = studio.querySelector('#research-run');
-    research.addEventListener('click', async () => {
+    research?.addEventListener('click', async () => {
         research.disabled = true;
         const steps = [...studio.querySelectorAll('.research-steps span')];
         const messages = ['Searching relevant archive documents…', 'Following connections between entities and sources…', 'Follow citations back to the original pages. Verify the evidence.'];
@@ -32,7 +32,7 @@
     });
 
     const extract = studio.querySelector('#extract-run');
-    extract.addEventListener('click', async () => {
+    extract?.addEventListener('click', async () => {
         extract.disabled = true;
         const fields = [...studio.querySelectorAll('[data-value]')];
         fields.forEach(field => { field.textContent = '—'; field.classList.remove('filled'); });
@@ -47,7 +47,7 @@
     });
 
     const intake = studio.querySelector('#intake-run');
-    intake.addEventListener('click', () => {
+    intake?.addEventListener('click', () => {
         const expanded = intake.getAttribute('aria-expanded') !== 'true';
         intake.setAttribute('aria-expanded', String(expanded));
         studio.querySelector('.intake').classList.toggle('shaped', expanded);

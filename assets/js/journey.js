@@ -2,7 +2,7 @@
     const studio=document.querySelector('.studio');
     if(!studio)return;
     function tabs(selector,onChange=()=>{}){
-        const group=studio.querySelector(selector),buttons=[...group.querySelectorAll('[role=tab]')];
+        const group=studio.querySelector(selector);if(!group)return;const buttons=[...group.querySelectorAll('[role=tab]')];
         let current=buttons.findIndex(b=>b.getAttribute('aria-selected')==='true');
         function select(i,focus=false){
             current=Math.max(0,Math.min(buttons.length-1,i));
@@ -14,7 +14,8 @@
     }
     const prev=studio.querySelector('#journey-prev'),next=studio.querySelector('#journey-next');
     const journey=tabs('.journey-tabs',(i,total)=>{prev.disabled=i===0;next.disabled=i===total-1;});
-    prev.addEventListener('click',()=>journey.step(-1));next.addEventListener('click',()=>journey.step(1));tabs('.work-tabs');
+    prev?.addEventListener('click',()=>journey?.step(-1));next?.addEventListener('click',()=>journey?.step(1));tabs('.work-tabs');
+    if(studio.querySelector('.platform-story')) {
     const platform=studio.querySelector('.platform-story');
     const platformMotion=matchMedia('(prefers-reduced-motion: reduce)');
     const platformCopy=[['Start with the build.','Register the application, its source and where it belongs.'],['The foundations are shared.','Connect sign-in, governed model access, hosting and release controls.'],['Ready for people to use.','Teams discover applications in one place. Builders keep their own release cycles.']];
@@ -24,6 +25,7 @@
     showPlatform(platformMotion.matches?2:0);
     platformMotion.addEventListener('change',()=>{platformPhase=platformMotion.matches?2:0;showPlatform(platformPhase);});
     setInterval(()=>{if(document.hidden||!platformVisible||platformMotion.matches)return;platformPhase=(platformPhase+1)%3;showPlatform(platformPhase);},2800);
+    }
     const quotes=studio.querySelector('.testimonial-grid');
     if(quotes){const viewport=document.createElement('div');viewport.className='testimonial-window';quotes.before(viewport);viewport.append(quotes);[...quotes.children].forEach(item=>{const clone=item.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.setAttribute('inert','');quotes.append(clone);});}
     const process={listen:'Start with the people doing the work. Find the problem worth solving.',build:'Make the idea concrete: an application, a data pipeline or a shared platform.',ship:'Connect identity, infrastructure and release controls. Get the tool into use.',learn:'Watch what happens in practice. Bring feedback and error traces into the next iteration.'};
