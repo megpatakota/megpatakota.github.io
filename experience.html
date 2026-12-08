@@ -1143,6 +1143,7 @@
     <link rel="stylesheet" href="./assets/css/profile-portrait.css">
     <script src="./assets/js/site-polish.js" defer></script>
     <link rel="stylesheet" href="./assets/css/portfolio.css">
+<link rel="stylesheet" href="assets/css/tech-brands.css?v=services">
 </head>
 
 <body class="portfolio-page experience-page">
@@ -1263,62 +1264,18 @@
                                 <strong>4 direct reports</strong>
                                 <span>in the AI solutions team I recruited and lead</span>
                             </div>
+                            
                             <div>
-                                <strong>351 unique users</strong>
-                                <span>609 sessions across Marketplace apps in a quarterly snapshot reported in November 2026</span>
-                            </div>
-                            <div>
-                                <strong>712 successful requests</strong>
-                                <span>recorded OCR activity<br>21 April&ndash;20 August 2026</span>
+                                <strong>Report Builder owner</strong>
+                                <span>Named business and technical owner of the hosted workspace</span>
                             </div>
                         </div>
                         <p class="role-lead">
-                            Built and launched ERM's internal AI Marketplace in two months. I lead four direct reports
+                            Key platform engineer for ERM's internal AI Marketplace. I lead four direct reports
                             and work with business teams from discovery through deployment and adoption, alongside
                             hands-on engineering and supplier oversight.
                         </p>
-                        <details class="role-details">
-                            <summary>Projects, impact and technical details</summary>
-                            <p class="erm-evidence-note">
-                                Marketplace activity includes the Requirements Agent. The OCR count is measured
-                                separately and excludes administrator activity.
-                            </p>
-                            <div class="details-grid">
-                                <section class="detail-group" aria-labelledby="erm-shipped">
-                                    <h3 id="erm-shipped">Platform and hands-on engineering</h3>
-                                    <ul>
-                                        <li>Built a self-service hosting platform for consultant apps. A shared app registry and a starter repository let teams onboard a new app in about 15 minutes through a configuration change.</li>
-                                        <li>Built the hosting stack with AWS CDK in Python, ECS Fargate and a shared load balancer. Set up Microsoft Entra sign-in and GitHub Actions deployments using OpenID Connect, with separate AWS accounts for development and production.</li>
-                                        <li>Built the Requirements Agent using React, TypeScript, FastAPI, Amazon Bedrock and S3. It turns conversations into structured briefs, routes them to agreed owners and flags ambiguous cases for human review. Initial triage takes minutes.</li>
-                                        <li>Built Document Intelligence with reusable S3 and SQS processing, owner-scoped access, per-file recovery, duplicate controls and Word and Excel exports.</li>
-                                    </ul>
-                                </section>
-                                <section class="detail-group" aria-labelledby="erm-platform">
-                                    <h3 id="erm-platform">Product and programme delivery</h3>
-                                    <ul>
-                                        <li>Translate consultant methods into workflows, requirements, priorities, and acceptance criteria, evaluating existing tools before custom development.</li>
-                                        <li>Coordinate business owners, specialist reviewers, engineering, and delivery teams around dependencies, handoffs, and operating ownership.</li>
-                                        <li>Led planning and prototyping for Report Builder v2, testing draft report sections against source documents and acceptance criteria.</li>
-                                    </ul>
-                                </section>
-                                <section class="detail-group" aria-labelledby="erm-oversight">
-                                    <h3 id="erm-oversight">Supplier and architecture oversight</h3>
-                                    <ul>
-                                        <li>Led ERM product and technical oversight of a supplier-built GHG Inventory Agent, translating methodology into readiness criteria and accountable follow-up.</li>
-                                        <li>Reviewed supplier reporting and knowledge products, delivery dependencies, acceptance requirements, and operational handover.</li>
-                                        <li>Contributed enterprise AI architecture recommendations covering permission-aware knowledge, agent controls, platform boundaries, and delivery ownership.</li>
-                                    </ul>
-                                </section>
-                                <section class="detail-group" aria-labelledby="erm-operations">
-                                    <h3 id="erm-operations">Operations and developer enablement</h3>
-                                    <ul>
-                                        <li>Created Streamlit and React/FastAPI templates and wrote onboarding guides, a runbook and release checklists. Ran recurring Copilot and Claude build sessions to help consultants turn prototypes into supported applications.</li>
-                                        <li>Developed release validation, source and model version records, and cost controls; investigated processing failures and recovery behaviour.</li>
-                                        <li>Built an authenticated OCR workflow that preserves partial results and implemented aggregate adoption measurement across internal tools.</li>
-                                    </ul>
-                                </section>
-                            </div>
-                        </details>
+                        <div class="role-details"><h3>Selected engineering contributions</h3><div class="details-grid"><section class="detail-group"><h3>AI Marketplace</h3><ul><li>Implemented packaged-app release checks for service health, sign-in enforcement, verified sessions and frontend delivery.</li><li>Attributed activity to submitted templates and deduplicated sessions across uploads; older sessions without template evidence remain unattributed.</li></ul></section><section class="detail-group"><h3>Report Builder</h3><ul><li>Named business and technical owner of Report Builder, the authoring and review workspace. Implemented saved-draft import with the revision history of the section guidance used.</li><li>The reference library develops section-writing guidance and report structures from approved past reports. These outputs are built; project-brief content and the specialist review interface remain pending.</li><li>Documented retrieval qualification for the shared Evidence Engine across a 40-document corpus. Live end-to-end report acceptance remained open in the reviewed record.</li><li>Provided product and technical oversight of the separate supplier Report Generator; named ownership applies to Report Builder.</li><li>Delivered Skills Library guidance exports in Word and Markdown, with readable long tables and a plain-text copy option retaining labels and links. Released 11 November 2026.</li></ul></section><section class="detail-group"><h3>Requirements &amp; Document Intelligence</h3><ul><li>Built request-triage drilldowns using recorded status; improved Word downloads with progress, duplicate-request prevention and retry.</li><li>Preserved the workspace during delayed saved-result retrieval and corrected completion reporting so repeat saves do not inflate counts.</li></ul></section><section class="detail-group"><h3>More production applications</h3><ul><li>Assess Survey Report: reporting backend, run storage and a regression check that opens the generated Word report.</li><li>Web Scraper: batch extraction of dates, keywords and text patterns alongside workbook data.</li><li>Data Extraction: authentication, model fallback paths and a synthetic extraction release check.</li><li>CBAM Cost Analysis: production hosting, sign-in and release integration. The consultant team owns the calculation methodology.</li></ul></section></div></div>
                         <ul class="skills" aria-label="Technologies and capabilities">
                             <li>People leadership</li>
                             <li>Product and programme delivery</li>
@@ -1790,6 +1747,7 @@
         ]
     }
     </script>
+<script src="assets/js/tech-brands.js?v=services" defer></script>
 </body>
 
 </html>

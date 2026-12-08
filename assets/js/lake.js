@@ -1,6 +1,7 @@
-import {makeVehicles} from './lake-vehicles.js';
-import {makeLakeWater, lakeSurface} from './lake-water.js?v=20261208-play';
-import {makeTrail} from './lake-trail.js?v=20261208-bubbles';
+import {makeVehicles} from './lake-vehicles.js?v=paint';
+import {makeLakeWater, lakeSurface} from './lake-water.js?v=underwater-spacing';
+import {makeTrail} from './lake-trail.js?v=lower-water';
+import {drawWoodland,drawDelivery,drawSeabed} from './lake-fieldwork.js?v=underwater-spacing';
 import {makeCity} from './lake-city.js';
 import {makeDiscoveries} from './lake-discoveries.js';
 
@@ -34,11 +35,18 @@ async function start(){
         if(live)line.setAttribute('role','status');else line.setAttribute('aria-hidden','true');
         captions.append(line);return line;
     }
-    const status=caption(true),hello=caption();
+    const status=caption(true),hello=caption(),hint=caption();
+    hint.removeAttribute('aria-hidden');
+    hint.textContent='A little world to explore. Drag a robot into the water.';
+    hint.classList.add('visible');
     hello.classList.add('lake-hello');hello.textContent='Oh, hi!';
-    let statusUntil=-1,swimming=null;
-    function say(text){status.textContent=text;statusUntil=time+2.2;}
+    let statusUntil=-1,swimming=null,previousChat='',woodsStart=-30,seabedStart=-30;
+    function say(text){status.textContent=text;statusUntil=time+3.6;}
     const messages={
+        'shark-wait':'The sub is on a delivery. Catch it when it gets back.',
+        'shark-chase':'Snack spotted.',
+        'shark-snack':'Just one little bite.',
+        'shark-bump':'Bonk. Anyone home?',
         'rescue-start':'Rescue duty!',
         'rescue-pickup':'Tiny taxi, at your service.',
         'rescue-done':'Back on dry land.',
@@ -47,10 +55,15 @@ async function start(){
         'lab-arrived':'One bright idea, delivered.',
         'lab-done':'Back to bobbing.'
     };
+    const sharkArt=new Image();
+    sharkArt.src=new URL('../images/lake/reef-shark.png',import.meta.url);
+    const sharkBiteArt=new Image();
+    sharkBiteArt.src=new URL('../images/lake/reef-shark-bite.png',import.meta.url);
+    await Promise.all([sharkArt.decode(),sharkBiteArt.decode()]);
     const water=makeLakeWater(fish,makeVehicles(),event=>{
         say(messages[event]);
         if(event==='lab-arrived'){surprises.next(time);water.signal(time);}
-    });
+    },sharkArt,sharkBiteArt);
     const pointer={x:0,y:0,active:false};
     let time=0,last=null,frame=0,shown=false,wasWide=null;
     function local(event){
@@ -70,12 +83,19 @@ async function start(){
         controls.append(button);
         return button;
     }
-    setButton('Lake surface',565,493,382,133,({x,y})=>water.ripple(x,y,time));
-    setButton('Timber footbridge',481,288,458,110,()=>surprises.fish(time));
-    setButton('City sky garden',1160,119,161,113,()=>city.fly(time));
-    setButton('Elevated railway',1323,182,348,88,()=>city.depart());
+    setButton('Seabed robot collecting samples',1155,850,120,52,()=>{seabedStart=time;water.shoal(time);say('Seabed survey. Tiny discoveries.');}).style.zIndex='1';
+    setButton('Fish school beside the research dock',790,762,175,74,()=>{
+        water.shoal(time);say('The shoal turns together.');
+    });
+    setButton('Woodland scouts collecting leaf samples',48,471,174,96,()=>{
+        woodsStart=time;say('Leaf patrol. This one looks promising.');
+    });
+    setButton('Lake surface',565,493,382,133,({x,y})=>{water.ripple(x,y,time);say('The trout felt that.');});
+    setButton('Timber footbridge',481,288,458,110,()=>{surprises.fish(time);say('Kingfisher on the lunch run.');});
+    setButton('City sky garden',1160,119,161,113,()=>{city.fly(time);say('Sky taxis, cleared for takeoff.');});
+    setButton('Elevated railway',1323,182,348,88,()=>{city.depart();say('All aboard the lake express!');});
     const scoutButtons=trail.positions.map((_,i)=>{
-        const button=setButton('Little trail robot '+(i+1)+'. Drag to throw, or press Enter to toss into the lake.',0,0,1,1,(_,event)=>{
+        const button=setButton((i?'Amber':'Silver')+' trail robot'+'. Drag to throw, or press Enter to toss into the lake.',0,0,1,1,(_,event)=>{
             if(event.detail===0){trail.toss(i);schedule();}
         });
         button.classList.add('lake-scout');
@@ -117,15 +137,17 @@ async function start(){
         return button;
     });
     const robotButton=setButton('Big trail robot. Send the submarine to help the researchers.',0,0,1,1,()=>{
-        if(!water.missions.deliver(time)){
+        if(water.sharkBusy||!water.missions.deliver(time)){
             say('One adventure at a time!');
         }
         schedule();
     });
     robotButton.classList.add('lake-big-robot');
-    setButton('Underwater studio console',1215,659,338,146,()=>surprises.next(time));
-    setButton('Submersible dock',1120,721,68,97,()=>water.signal(time));
-    const subButton=setButton('Exploring submersible',0,0,145,50,()=>water.signal(time));
+    setButton('Underwater studio console',1215,659,338,146,()=>{surprises.next(time);say('Next specimen on the table.');});
+    setButton('Submersible dock',1120,721,68,97,()=>{if(water.sharkBusy||!water.missions.deliver(time))say('Dock crew standing by.');});
+    const subButton=setButton('Exploring submersible',0,0,145,50,()=>{water.signal(time);say('Sonar sweep. Anybody home?');});
+    const sharkButton=setButton('Shark. Catch a fish and nudge the submarine.',0,0,190,65,()=>{water.sharkAdventure(time);schedule();});
+    sharkButton.classList.add('lake-shark');
     stage.addEventListener('pointermove',event=>{
         if(event.pointerType==='touch')return;
         Object.assign(pointer,local(event),{active:true});
@@ -145,18 +167,27 @@ async function start(){
         water.drawReflections(ctx,plate,time);
         city.draw(ctx,time,motion.matches?0:dt);
         trail.update(dt,(x,y)=>water.ripple(x,y,time),motion.matches);
-        const candidate=trail.rescueCandidate;
-        const rescued=water.missions.rescue(candidate,time);
-        if(candidate&&candidate!==swimming&&!rescued){
+        const chat=trail.chatLine;
+        if(chat&&chat!==previousChat)say(chat);
+        previousChat=chat;
+        const candidate=trail.silverSwimmer;
+        water.rescueBoat.rescue(trail.amberSwimmer,time);
+        water.rescueBoat.update(dt,time);
+
+        if(candidate&&candidate!==swimming){
             say('Behold: doggy paddle.');
         }
         swimming=candidate;
         water.missions.update(dt,time);
+        water.updateShark(time);
         // Update the hit area and wet pose after the submarine moves its passenger.
         trail.update(0,()=>{},motion.matches);
+        drawWoodland(ctx,trail,time,woodsStart);
         trail.draw(ctx);
         surprises.lab(ctx,time);
         water.drawSub(ctx,time);
+        drawDelivery(ctx,trail,water.missions,time);
+        drawSeabed(ctx,trail,time,seabedStart);
         water.drawFish(ctx,time,motion.matches?0:dt,pointer);
         surprises.bird(ctx,time,water.ripple);
         water.drawRipples(ctx,time);
@@ -176,7 +207,15 @@ async function start(){
         const greeting=trail.greetingPosition;
         hello.classList.toggle('visible',greeting.active);
         status.classList.toggle('visible',time<statusUntil&&!greeting.active);
+        hint.classList.toggle('visible',time>=statusUntil&&!greeting.active);
+        stage.dataset.shark=water.sharkState;
+        const shark=water.sharkPose;
+        sharkButton.style.left=((shark.x-95*shark.scale)/width*100)+'%';
+        sharkButton.style.top=((shark.y-32*shark.scale)/height*100)+'%';
+        sharkButton.style.width=(190*shark.scale/width*100)+'%';
+        sharkButton.style.height=(65*shark.scale/height*100)+'%';
         stage.dataset.lakeMission=water.missions.state;
+        stage.dataset.rescueBoat=water.rescueBoat.state;
         const {x,y}=water.position;
         subButton.style.left=((x-72)/width*100)+'%';
         subButton.style.top=((y-25)/height*100)+'%';
@@ -184,11 +223,11 @@ async function start(){
     function tick(now){
         frame=0;
         const dt=last===null?0:Math.min(.12,(now-last)/1000);
-        last=now;if(!motion.matches||trail.busy||water.missions.busy)time+=dt;draw(dt);
+        last=now;if(!motion.matches||trail.busy||water.missions.busy||water.rescueBoat.busy||water.sharkBusy||time<statusUntil||time-woodsStart<5||time-seabedStart<6)time+=dt;draw(dt);
         schedule();
     }
     function schedule(){
-        if(shown&&!document.hidden&&(!motion.matches||trail.busy||water.missions.busy)){
+        if(shown&&!document.hidden&&(!motion.matches||trail.busy||water.missions.busy||water.rescueBoat.busy||water.sharkBusy||time<statusUntil||time-woodsStart<5||time-seabedStart<6)){
             if(!frame)frame=requestAnimationFrame(tick);
         }else{
             cancelAnimationFrame(frame);frame=0;last=null;

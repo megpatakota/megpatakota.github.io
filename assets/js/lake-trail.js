@@ -1,5 +1,5 @@
-import {route, gait, drawWalker} from './lake-walk.js';
-import {makeScout} from './lake-scouts.js?v=20261208-play';
+import {route, gait, drawWalker} from './lake-walk.js?v=paint';
+import {makeScout} from './lake-scouts.js?v=lower-water';
 import {rigs} from './lake-rigs.js';
 
 // Cross-sections measured on the photograph, inset for the width of a shoe.
@@ -160,7 +160,26 @@ function drawScout(c,atlas,headViews,config,p){
 
 const greetingStart=stoneAt(715);
 
+// Bake the painted finish once, retaining texture, dark faceplates and highlights.
+function amberFinish(image){
+    const canvas=document.createElement('canvas');
+    canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+    const context=canvas.getContext('2d');
+    context.drawImage(image,0,0);
+    const pixels=context.getImageData(0,0,canvas.width,canvas.height);
+    for(let i=0;i<pixels.data.length;i+=4){
+        if(!pixels.data[i+3])continue;
+        const light=.30*pixels.data[i]+.59*pixels.data[i+1]+.11*pixels.data[i+2];
+        pixels.data[i]=light*1.30;
+        pixels.data[i+1]=light*.96+Math.max(0,light-185)*.35;
+        pixels.data[i+2]=light*.49+Math.max(0,light-170)*.65;
+    }
+    context.putImageData(pixels,0,0);
+    return canvas;
+}
+
 export function makeTrail(photo,atlas,headViews,greeting=null) {
+    const amberBody=amberFinish(atlas),amberHead=amberFinish(headViews);
     const actors=[...walkers,...scouts].map((config,i)=>{
         const lane=config.lane;
         const pose=gait(config.path,0,config);
@@ -168,6 +187,7 @@ export function makeTrail(photo,atlas,headViews,greeting=null) {
         bot?.track(pose,0);
         return {config,pose,scout:bot,home:pose,clock:0,speed:1,lane};
     });
+    let chatLeft=0, chatted=false;
     const bots=actors.slice(walkers.length);
     const positions=bots.map(a=>({...a.pose}));
     function clear(a,q,h,from){
@@ -214,6 +234,7 @@ export function makeTrail(photo,atlas,headViews,greeting=null) {
             if(gap<groundGap(p,q)&&gap<radius+p.h*.13)
                 speed=Math.min(speed,clamp((groundGap(p,q)-radius)/(p.h*.19),.10,1));
         }
+        if(chatLeft>0&&!cfg.scout)speed*=.13;
         a.speed+=(speed-a.speed)*(1-Math.exp(-dt*5));
         const nextClock=a.clock+dt*a.speed;
         // Meg re-enters from the far shore. Start her next pass while the tall
@@ -235,7 +256,14 @@ export function makeTrail(photo,atlas,headViews,greeting=null) {
         a.scout?.track(a.pose,dt);
     }
     function advance(dt,splash,manualOnly){
+        const [meg,robot]=actors;
+        if(meg.pose.y<360)chatted=false;
+        if(!manualOnly&&!chatted&&meg.pose.y>375&&Math.abs(meg.pose.y-robot.pose.y)<38&&Math.abs(meg.pose.x-robot.pose.x)<85){
+            chatted=true;chatLeft=5.4;
+        }
+        chatLeft=Math.max(0,chatLeft-dt);
         for(const a of actors){
+
             if(!a.scout||a.scout.mode==='walk'){
                 const nearExcursion=manualOnly&&bots.some(b=>b!==a&&b.scout.mode!=='walk'&&groundGap(b.scout.pos,a.pose)<a.pose.h*.75);
                 if(!manualOnly||nearExcursion)advanceWalker(a,dt);
@@ -267,12 +295,26 @@ export function makeTrail(photo,atlas,headViews,greeting=null) {
             return {a,pose,depth:pose.level??pose.y};
         }).sort((a,b)=>a.depth-b.depth);
         for(const {a,pose} of ordered){
-            if(a.scout)drawScout(c,atlas,headViews,a.config,pose);
+            if(a.scout){
+                const amber=a===bots[1];
+                drawScout(c,amber?amberBody:atlas,amber?amberHead:headViews,a.config,pose);
+            }
             else {
                 const cfg=a.config;
                 // Derive time from the distance walked so the greeting repeats on each pass.
                 const seconds=cfg===walkers[0] ? (pose.phase-greetingStart/cfg.stride)/cfg.cadence : -1;
-                drawWalker(c,atlas,headViews,cfg.rig,pose,cfg,greeting,seconds);
+                let walkingPose=pose;
+                if(chatLeft>0){
+                    const isMeg=cfg===walkers[0],other=actors[isMeg?1:0].pose;
+                    const age=5.4-chatLeft;
+                    const attention=Math.min(1,age/.55,chatLeft/.65);
+                    const toward=Math.tanh((other.x-pose.x)/18);
+                    const reply=Math.max(0,1-Math.abs(age-3.5)/.8);
+                    walkingPose={...pose,headTurn:attention*toward,
+                        headTilt:attention*(toward*.095+.06*Math.sin(age*4)),
+                        salute:isMeg?0:.46*reply};
+                }
+                drawWalker(c,atlas,headViews,cfg.rig,walkingPose,cfg,greeting,seconds);
             }
             if(pose.mode==='climb'){
                 c.save();c.clip(bankRope);
@@ -283,7 +325,18 @@ export function makeTrail(photo,atlas,headViews,greeting=null) {
         c.save();c.clip(boulder);c.drawImage(photo,0,765,287,176,0,765,287,176);c.restore();
     }
     return {positions,draw,update,
-        get rescueCandidate(){return bots.find(a=>a.scout.mode==='swim')?.scout;},
+        get silverSwimmer(){return bots[0].scout.mode==='swim'?bots[0].scout:null;},
+        get amberSwimmer(){return bots[1].scout.mode==='swim'?bots[1].scout:null;},
+        get chatLine(){
+            if(chatLeft>2.7)return 'Meg: “Any samples for the lab?”';
+            if(chatLeft>0)return 'Robot: “One very interesting leaf.”';
+            return '';
+        },
+        drawHelper(c,x,y,height,clock,face=1,amber=false){
+            const cfg=scouts[0],pose=gait(cfg.path,clock,cfg);
+            c.save();c.translate(x,y);c.scale(face*height/pose.h,height/pose.h);c.translate(-pose.x,-pose.y);
+            drawWalker(c,amber?amberBody:atlas,amber?amberHead:headViews,cfg.rig,{...pose,yaw:.9},cfg);c.restore();
+        },
         get robotPosition(){return actors[1].pose;},
         get greetingPosition(){
             const {pose,config}=actors[0];

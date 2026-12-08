@@ -6,38 +6,24 @@
     const pause = studio.querySelector('.motion-switch');
     function setPaused(paused) {
         studio.classList.toggle('paused', paused);
+        if(!pause)return;
         pause.setAttribute('aria-pressed', String(paused));
         pause.textContent = paused ? 'Resume motion' : 'Pause motion';
     }
     setPaused(motion.matches);
     motion.addEventListener('change', () => setPaused(motion.matches));
-    pause.addEventListener('click', () => setPaused(!studio.classList.contains('paused')));
-
-    const apps = {
-        documents: ['Document Intelligence', 'Configure the fields, process documents and export reviewable results.', ['Upload', 'Extract', 'Review']],
-        requirements: ['Requirements Agent', 'Turn a business problem into a specification and an explicit review request.', ['Discuss', 'Assess', 'Confirm']],
-        contracts: ['Contract Reviewer', 'Support review of contractual permissions and restrictions around AI use.', ['Document', 'Assess', 'Review']],
-        hosting: ['App hosting', 'Bring an application through registration, validation and a controlled release.', ['Register', 'Validate', 'Release']]
-    };
-    studio.querySelectorAll('[data-app]').forEach(button => {
-        button.addEventListener('click', () => {
-            studio.querySelectorAll('[data-app]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-            const [title, copy, steps] = apps[button.dataset.app];
-            studio.querySelector('.preview-label').textContent = title;
-            studio.querySelector('.preview-copy').textContent = copy;
-            studio.querySelectorAll('.mini-pipeline span').forEach((item, index) => item.textContent = steps[index]);
-        });
-    });
+    pause?.addEventListener('click', () => setPaused(!studio.classList.contains('paused')));
 
     const delay = ms => new Promise(resolve => setTimeout(resolve, motion.matches || studio.classList.contains('paused') ? 0 : ms));
     const research = studio.querySelector('#research-run');
     research.addEventListener('click', async () => {
         research.disabled = true;
         const steps = [...studio.querySelectorAll('.research-steps span')];
-        const messages = ['Searching relevant archive documents…', 'Following connections between entities and sources…', 'Evidence linked to its sources. Ready for a researcher to review.'];
+        const messages = ['Searching relevant archive documents…', 'Following connections between entities and sources…', 'Follow citations back to the original pages. Verify the evidence.'];
         steps.forEach(step => step.classList.remove('active'));
         for (let i = 0; i < steps.length; i++) {
             steps[i].classList.add('active');
+            studio.querySelector('.evidence-map').dataset.stage=String(i+1);
             studio.querySelector('#research-status').textContent = messages[i];
             await delay(850);
         }

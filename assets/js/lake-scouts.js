@@ -7,7 +7,10 @@ const path=polygon([[373,474],[414,460],[468,459],[454,486],[434,508],[385,550],
     [445,911],[314,916],[270,874],[184,832],[116,801],[67,756],[63,714],
     [87,666],[126,622],[174,587],[212,549],[248,524],[299,498]]);
 const water=polygon([[509,525],[551,504],[632,487],[703,478],[722,453],[855,451],
-    [895,472],[884,525],[801,564],[741,612],[696,680],[622,700],[555,685],
+    [895,472],[884,525],[801,564],[741,612],
+    // Follow the outside of the lab, leaving the roof and windows out of the water.
+    [786,654],[886,697],[1004,757],[1140,827],[1395,854],[1640,873],
+    [1640,916],[997,916],[887,882],[784,827],[685,768],[622,700],[555,685],
     [510,657],[484,614],[481,566]]);
 const exits=[
     {wet:point([514,530]), ledges:polygon([[502,521],[483,510],[465,505],[448,492],[432,483],[410,481]])},
@@ -118,9 +121,10 @@ function aroundTraffic(start,goal,poly,obstacles){
 const swimRoute=chart(water),walkRoute=chart(path);
 const routeLength=(p,waypoints)=>waypoints.reduce((sum,q,i)=>sum+dist(i?waypoints[i-1]:p,q),0);
 const sizeAt=y=>clamp(64+(y-457)*.151,62,134);
-function bounded(p,home){
-    const d=dist(p,home),q=d>520?between(home,p,520/d):p;
-    return {x:clamp(q.x,55,891),y:clamp(q.y,451,915)};
+function bounded(p){
+    // The entire foreground water is reachable; landing still projects onto
+    // the bank or water outline so a robot cannot land inside the building.
+    return {x:clamp(p.x,55,1640),y:clamp(p.y,451,916)};
 }
 
 export function makeScout(home,index){

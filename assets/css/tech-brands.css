@@ -1,0 +1,5 @@
+.tech-brand-group{display:inline-flex!important;align-items:center;gap:12px;flex-wrap:wrap}.tech-brand{display:inline-flex;align-items:center;gap:7px;line-height:1.5}.tech-brand img{display:block;width:22px;height:22px;object-fit:contain;flex:none}.project-tags{gap:14px 20px!important}.project-tags .tech-brand{font-size:14px}.chapter-tools.tech-brand-group{display:flex!important;gap:12px 18px}.skills .tech-brand{font-size:inherit}@media(max-width:600px){.tech-brand img{width:19px;height:19px}.tech-brand-group{gap:9px}.project-tags .tech-brand{font-size:13px}}
+
+.tech-brand-icon{padding:3px}.tech-brand-icon img{width:28px;height:28px}.tech-brand-group{gap:14px}
+
+.tech-brand-icon{cursor:help;border-radius:5px}.tech-brand-icon:focus-visible{outline:2px solid #af4036;outline-offset:4px}.tech-tooltip{position:fixed;z-index:10000;background:#123f50;color:#fff;padding:8px 12px;border-radius:8px;font:500 13px/1.5 Manrope,sans-serif;max-width:min(300px,calc(100vw - 32px));pointer-events:none;box-shadow:0 4px 14px #0002}.tech-tooltip[hidden]{display:none}

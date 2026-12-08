@@ -250,10 +250,11 @@ export function drawWalker(c,atlas,headViews,rig,pose,config,greeting=null,greet
     const neck=config.neck;
     const neckOffset=neck-hipRest;
     c.save();c.translate(sway-lean*neckOffset,-pelvis+neckOffset);
-    c.rotate(lean*.25);
+    c.rotate(lean*.25+(pose.headTilt||0));
+    if(pose.headTurn)c.transform(1-.09*Math.abs(pose.headTurn),0,.045*pose.headTurn,1,2.5*pose.headTurn,0);
     if(config.scout) {
         const yaw=pose.yaw??Math.atan2(forward.x,forward.z);
-        const view=mod(Math.round(yaw*144/TAU),144),cell=headViews.naturalWidth/12;
+        const view=mod(Math.round(yaw*144/TAU),144),cell=(headViews.naturalWidth||headViews.width)/12;
         c.drawImage(headViews,(view%12)*cell,Math.floor(view/12)*cell,cell,cell,-74,-136,148,142);
     }else{
         c.translate(-rig.center,-neck);

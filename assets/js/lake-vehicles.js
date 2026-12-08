@@ -31,7 +31,8 @@ function buildMesh(){
     }
     return {shell,triangle,finish:()=>new Float32Array(values)};
 }
-function submersible(){
+function submersible(rescue=false){
+    const paint=rescue?[1,.43,.055]:pearl, trim=rescue?[.77,.27,.045]:marine;
     const m=buildMesh();
     const body=[[-1,.02,.03],[-.95,.12,.13],[-.79,.2,.22],[-.52,.265,.28],[-.44,.28,.29],[-.39,.28,.29],
         [-.28,.29,.31],[.04,.30,.32],[.32,.295,.32],[.38,.29,.31],[.56,.26,.295],[.72,.20,.25],[.84,.11,.17],[.88,.02,.04]];
@@ -39,10 +40,10 @@ function submersible(){
         if(x> .52 && up>-.39)return [glass,.95];
         if(x<-.80||up<-.58)return [iron,.48];
         if(x>-.44&&x<-.39||x>.32&&x<.38)return [bronze,.65];
-        return [pearl,.67];
+        return [paint,.67];
     },36);
     m.shell([[-.35,.01,.02],[-.27,.09,.14],[-.09,.13,.16],[.09,.12,.16],[.24,.025,.065]],
-        [0,.26,0],(x,up)=>[up>.45?glass:silver,.85]);
+        [0,.26,0],(x,up)=>[up>.45?glass:paint,.85]);
     for(const side of [-1,1]){
         // Convex optical ports sit proud of the pressure casing; the far port
         // becomes occluded by the bow as the vehicle turns end-on.
@@ -51,9 +52,9 @@ function submersible(){
         m.shell([[-.025,.005,.005],[0,.026,.018],[.027,.008,.005]],
             [.31,.05,side*.361],()=>[lamp,.95],12);
         // Twin shrouded thrusters and diving planes have real lateral separation.
-        m.triangle([-.7,.01,side*.18],[-.91,0,side*.57],[-.27,.015,side*.24],marine,.5);
+        m.triangle([-.7,.01,side*.18],[-.91,0,side*.57],[-.27,.015,side*.24],trim,.5);
         m.shell([[-.99,.04,.05],[-.96,.13,.13],[-.91,.135,.14],[-.85,.115,.12],[-.48,.12,.13],[-.38,.07,.09],[-.35,.018,.02]],
-            [0,-.05,.40*side],(x,up)=>[x<-.96?iron:x<-.91?bronze:up>.0?silver:marine,.65],20);
+            [0,-.05,.40*side],(x,up)=>[x<-.96?iron:x<-.91?bronze:up>.0?paint:trim,.65],20);
         m.shell([[.55,.015,.02],[.63,.065,.06],[.70,.07,.065],[.75,.045,.05],[.765,.015,.02]],
             [0,-.05,side*.218],(x)=>[x>.70?lamp:iron,.9],16);
     }
@@ -166,7 +167,7 @@ function software(mesh,yaw,pitch,zoom,water){
 }
 
 export function makeVehicles(){
-    const render=renderer(), hull=submersible(), cars=new Map(), cache=new Map();
+    const render=renderer(), hull=submersible(), rescueHull=submersible(true), cars=new Map(), cache=new Map();
     function stamp(mesh,yaw,pitch,zoom,water,time,key){
         if(key&&cache.has(key))return cache.get(key);
         const image=render?.(mesh,yaw,pitch,zoom,water,time)||software(mesh,yaw,pitch,zoom,water);
@@ -175,10 +176,10 @@ export function makeVehicles(){
         copy.getContext('2d').drawImage(image,0,0);cache.set(key,copy);return copy;
     }
     return {
-        sub(yaw,water,time){
+        sub(yaw,water,time,rescue=false){
             // A fallback turntable is sampled around the entire vertical axis.
             const bin=Math.round(yaw*40/TAU);
-            return stamp(hull,render?yaw:bin*TAU/40,.35,1.64,water,time,render?null:'sub'+bin);
+            return stamp(rescue?rescueHull:hull,render?yaw:bin*TAU/40,.35,1.64,water,time,render?null:(rescue?'amber':'sub')+bin);
         },
         train(type,yaw){
             if(!cars.has(type))cars.set(type,carriage(type));

@@ -1,6 +1,6 @@
 // Small, interruptible trips share one submarine. No timers survive a hidden tab.
-const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-export function makeLakeMissions(patrol,announce=()=>{}) {
+
+export function makeLakeMissions(patrol,announce=()=>{},repeatRescues=false) {
     let job=null,pose=patrol(0),rescued=false;
     const waypoint=p=>({x:p.x+32,y:p.y+13});
     function start(type,t){pose={...patrol(t),...pose};job={type,phase:'approach',wait:0};}
@@ -19,9 +19,11 @@ export function makeLakeMissions(patrol,announce=()=>{}) {
         get busy(){return !!job;},
         get state(){return job?job.type+':'+job.phase:'patrol';},
         get pose(){return pose;},
+        get unloading(){return job?.phase==='research'?job.wait:null;},
         get passenger(){return job?.type==='rescue'&&job.phase==='tow'?job.scout:null;},
         rescue(scout,t){
-            if(rescued||!scout||scout.mode!=='swim')return false;
+            if(!scout||scout.mode!=='swim'||(rescued&&!repeatRescues))return false;
+            if(job&&!(repeatRescues&&job.type==='return'))return false;
             if(!scout.beginRescue())return false;
             rescued=true;start('rescue',t);job.scout=scout;
             announce('rescue-start');return true;
@@ -64,7 +66,7 @@ export function makeLakeMissions(patrol,announce=()=>{}) {
                 }
             }else{
                 job.wait+=dt;
-                if(job.wait>=2.5){returning();announce('lab-done');}
+                if(job.wait>=5){returning();announce('lab-done');}
             }
         }
     };
