@@ -1,1 +1,5 @@
 .vercel
+
+# Local metadata and source documents
+.DS_Store
+*.docx
