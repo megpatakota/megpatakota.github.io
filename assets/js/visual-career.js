@@ -13,10 +13,28 @@ train.classList.toggle('faces-left',i>=3);
 current=i;last=Date.now();tabs.forEach((tab,n)=>{tab.setAttribute('aria-selected',String(n===i));tab.tabIndex=n===i?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=n!==i;});if(focus)tabs[i].focus({preventScroll:true});position();}
 function position(){
 const rail=root.querySelector('.career-rails'),box=track.getBoundingClientRect();
-const points=tabs.map(t=>{const b=t.getBoundingClientRect();return {x:b.left-box.left+b.width/2,y:b.top-box.top+62}});
+const railOffset = parseFloat(getComputedStyle(track).getPropertyValue('--career-rail-offset')) || 62;
+const points = tabs.map(tab => {
+  const station = tab.getBoundingClientRect();
+  return {
+    x: station.left - box.left + station.width / 2,
+    y: station.top - box.top + railOffset,
+  };
+});
 rail.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
-const right=Math.min(box.width-5,points[2].x+box.width/8),y1=points[0].y,y2=points[3].y;
-const route=`M ${points[0].x} ${y1} H ${points[2].x} C ${right} ${y1},${right} ${y2},${points[3].x} ${y2} H ${points[5].x}`;
+// Keep the turnaround in the gutter outside the station grid.
+const right = Math.min(box.width - 8, points[2].x + 145);
+const topY = points[0].y;
+const bottomY = points[3].y;
+const radius = Math.min(24, (bottomY - topY) / 2);
+const cornerStart = right - radius;
+const route = [
+  `M ${points[0].x} ${topY} H ${cornerStart}`,
+  `Q ${right} ${topY} ${right} ${topY + radius}`,
+  `V ${bottomY - radius}`,
+  `Q ${right} ${bottomY} ${cornerStart} ${bottomY}`,
+  `H ${points[5].x}`,
+].join(' ');
 rail.innerHTML=`<path class="rail-sleepers" d="${route}"/><path d="${route}" transform="translate(0,-4)"/><path d="${route}" transform="translate(0,4)"/>`;
 const b=tabs[current].getBoundingClientRect(),v=track.getBoundingClientRect(),r=root.getBoundingClientRect(),train=root.querySelector('.career-train');train.style.offsetPath=`path('${route}')`;const path=rail.querySelector('path'),length=path.getTotalLength();let nearest=0,best=Infinity;for(let n=0;n<=300;n++){const point=path.getPointAtLength(length*n/300),distance=Math.hypot(point.x-points[current].x,point.y-points[current].y);if(distance<best){best=distance;nearest=n/3}}train.style.offsetDistance=nearest+'%' ;const width=Math.min(innerWidth<=760?290:340,r.width);root.style.setProperty('--popup-left',Math.max(0,Math.min(r.width-width,b.left-r.left+b.width/2-width/2))+'px');root.style.setProperty('--popup-top',(b.bottom-r.top+34)+'px');root.dataset.careerRow=current<3?'1':'2';const captionWidth=Math.min(r.width,380);root.style.setProperty('--caption-width',captionWidth+'px');root.style.setProperty('--caption-left',Math.max(0,Math.min(r.width-captionWidth,b.left-r.left+b.width/2-captionWidth/2))+'px');root.style.setProperty('--caption-top',(b.bottom-r.top+2)+'px');}
 new ResizeObserver(position).observe(track);

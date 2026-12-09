@@ -151,6 +151,23 @@
 
 .career-train{width:76px;height:37px;offset-anchor:50% 90%}@media(max-width:760px){.career-train{width:58px;height:28px}}
 
+/* Reserve space for the turnaround without squeezing the station labels. */
+.career-logo-window {
+    --career-rail-offset: 70px;
+    margin-inline-end: -26px;
+}
+.career-logo-track {
+    box-sizing: border-box;
+    padding-inline-end: 52px;
+}
+@media (max-width: 760px) {
+    .career-logo-window {
+        --career-rail-offset: 62px;
+        margin-inline-end: -20px;
+    }
+    .career-logo-track { padding-inline-end: 40px; }
+}
+
 /* Dates above the railway, logos below: the locomotive has its own lane. */
 .career-logo-track button{min-height:152px;gap:60px}.career-logo-track{row-gap:28px}.career-logo-track img{margin-top:0}.career-logo-year{padding:2px 9px}.career-train{offset-anchor:50% 90%}@media(max-width:760px){.career-logo-track button{min-height:142px;gap:58px}.career-logo-track{row-gap:24px}}
 
@@ -231,5 +248,6 @@
 .curriculum-board{display:flex!important;flex-direction:column;gap:24px;padding:24px!important}.course-lenses{gap:14px}
 .visual-career .career-logo-track{column-gap:8px}.career-station-title{font-size:12px;line-height:1.5}.visual-career .career-role-stage .career-description{line-height:1.7}.visual-career .career-overview-heading{margin-bottom:24px}
 .studio #education .study-path{gap:26px}.studio #education .study-heading strong{font-size:14px}.studio #education{padding-top:32px;padding-bottom:40px}
+.studio .studio-voices h2{font-size:24px;margin-bottom:28px}
 .studio .studio-notes{padding-top:44px;padding-bottom:44px}.studio .note-card{min-width:0}.studio .studio-contact{padding:40px 22px}.studio .testimonial{padding:24px!important}
 }
